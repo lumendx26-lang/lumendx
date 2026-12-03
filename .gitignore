@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+
+# Machine-learning workspace (datasets, Python env, training logs) - models in backend/ml-models ARE committed
+ml/.venv/
+ml/data/
+ml/logs/
+ml/logs_train_all.*
+__pycache__/
+
+# Local development database
+backend/.local-db/

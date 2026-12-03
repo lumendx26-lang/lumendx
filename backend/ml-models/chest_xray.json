@@ -1,0 +1,187 @@
+{
+  "id": "chest_xray",
+  "name": "TorchXRayVision DenseNet-121 (all datasets)",
+  "modality": "xray",
+  "version": "densenet121-res224-all",
+  "architecture": "DenseNet-121, multi-label sigmoid, calibrated operating points; CAM = Grad-CAM",
+  "file": "chest_xray.onnx",
+  "keywords": [
+    "chest",
+    "thorax",
+    "thoracic",
+    "lung",
+    "pulmonary",
+    "cxr",
+    "cardiac",
+    "rib",
+    "heart"
+  ],
+  "input": {
+    "size": 224,
+    "channels": 1,
+    "colorSpace": "grayscale",
+    "range": [
+      -1024,
+      1024
+    ],
+    "resize": "center-crop"
+  },
+  "output": {
+    "type": "multilabel-calibrated",
+    "threshold": 0.6,
+    "camSize": 7
+  },
+  "classes": [
+    {
+      "index": 0,
+      "key": "Atelectasis",
+      "label": "Atelectasis",
+      "severity": "moderate",
+      "description": "Partial collapse or incomplete expansion of lung tissue.",
+      "normal": false
+    },
+    {
+      "index": 1,
+      "key": "Consolidation",
+      "label": "Consolidation",
+      "severity": "moderate",
+      "description": "Air spaces filled with fluid, pus or cells, often due to pneumonia.",
+      "normal": false
+    },
+    {
+      "index": 2,
+      "key": "Infiltration",
+      "label": "Pulmonary infiltrate",
+      "severity": "moderate",
+      "description": "Abnormal substance accumulating within the lung parenchyma.",
+      "normal": false
+    },
+    {
+      "index": 3,
+      "key": "Pneumothorax",
+      "label": "Pneumothorax",
+      "severity": "severe",
+      "description": "Air in the pleural space causing partial or complete lung collapse.",
+      "normal": false
+    },
+    {
+      "index": 4,
+      "key": "Edema",
+      "label": "Pulmonary oedema",
+      "severity": "severe",
+      "description": "Fluid accumulation in the lungs, frequently cardiogenic.",
+      "normal": false
+    },
+    {
+      "index": 5,
+      "key": "Emphysema",
+      "label": "Emphysema",
+      "severity": "moderate",
+      "description": "Hyperinflated lungs with destruction of alveolar walls.",
+      "normal": false
+    },
+    {
+      "index": 6,
+      "key": "Fibrosis",
+      "label": "Pulmonary fibrosis",
+      "severity": "moderate",
+      "description": "Scarring and thickening of lung tissue.",
+      "normal": false
+    },
+    {
+      "index": 7,
+      "key": "Effusion",
+      "label": "Pleural effusion",
+      "severity": "moderate",
+      "description": "Fluid collection in the pleural space blunting the costophrenic angle.",
+      "normal": false
+    },
+    {
+      "index": 8,
+      "key": "Pneumonia",
+      "label": "Pneumonia",
+      "severity": "moderate",
+      "description": "Infective inflammation of the lung with air-space opacity.",
+      "normal": false
+    },
+    {
+      "index": 9,
+      "key": "Pleural_Thickening",
+      "label": "Pleural thickening",
+      "severity": "mild",
+      "description": "Thickened pleura, often from prior inflammation or asbestos exposure.",
+      "normal": false
+    },
+    {
+      "index": 10,
+      "key": "Cardiomegaly",
+      "label": "Cardiomegaly",
+      "severity": "moderate",
+      "description": "Enlarged cardiac silhouette (cardiothoracic ratio > 0.5).",
+      "normal": false
+    },
+    {
+      "index": 11,
+      "key": "Nodule",
+      "label": "Pulmonary nodule",
+      "severity": "moderate",
+      "description": "Small rounded opacity (< 3 cm) in the lung.",
+      "normal": false
+    },
+    {
+      "index": 12,
+      "key": "Mass",
+      "label": "Pulmonary mass",
+      "severity": "severe",
+      "description": "Lung opacity larger than 3 cm that needs further evaluation.",
+      "normal": false
+    },
+    {
+      "index": 13,
+      "key": "Hernia",
+      "label": "Hiatal hernia",
+      "severity": "mild",
+      "description": "Herniation of abdominal contents through the diaphragm.",
+      "normal": false
+    },
+    {
+      "index": 14,
+      "key": "Lung Lesion",
+      "label": "Lung lesion",
+      "severity": "moderate",
+      "description": "Focal abnormality of lung tissue.",
+      "normal": false
+    },
+    {
+      "index": 15,
+      "key": "Fracture",
+      "label": "Rib / bone fracture",
+      "severity": "moderate",
+      "description": "Discontinuity of a rib or other visible bone.",
+      "normal": false
+    },
+    {
+      "index": 16,
+      "key": "Lung Opacity",
+      "label": "Lung opacity",
+      "severity": "mild",
+      "description": "Area of increased density in the lung field.",
+      "normal": false
+    },
+    {
+      "index": 17,
+      "key": "Enlarged Cardiomediastinum",
+      "label": "Enlarged cardiomediastinum",
+      "severity": "moderate",
+      "description": "Widened cardiomediastinal silhouette.",
+      "normal": false
+    }
+  ],
+  "dataset": "NIH ChestX-ray14, CheXpert, MIMIC-CXR, PadChest, RSNA Pneumonia, Google, OpenI, Kaggle",
+  "source": "https://github.com/mlmed/torchxrayvision (Apache-2.0)",
+  "citation": "Cohen JP et al. TorchXRayVision: A library of chest X-ray datasets and models. MIDL 2022.",
+  "metrics": {
+    "note": "See the TorchXRayVision paper for per-dataset AUCs (mean AUC approx. 0.80-0.90 across pathologies)."
+  },
+  "exportedAt": "2026-12-01"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "lumendx-backend",
+  "version": "1.0.0",
+  "description": "LumenDx API - AI-assisted medical imaging platform",
+  "main": "src/server.js",
+  "private": true,
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed:demo": "node scripts/seedDemoData.js",
+    "db:local": "node scripts/startLocalDatabase.js",
+    "test":"node --test --test-concurrency=1 tests/e2e.test.js tests/fusion.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.5",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "onnxruntime-node": "^1.20.1",
+    "pdfkit": "^0.15.2",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.2"
+  }
+}

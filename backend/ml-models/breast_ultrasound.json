@@ -1,0 +1,97 @@
+{
+  "id": "breast_ultrasound",
+  "name": "LumenDx Breast Ultrasound Lesion Classifier",
+  "modality": "ultrasound",
+  "version": "1.0.0",
+  "architecture": "ResNet-18 (ImageNet pre-trained, fine-tuned) + GAP + linear; CAM = Grad-CAM",
+  "file": "breast_ultrasound.onnx",
+  "keywords": [
+    "breast",
+    "mammary",
+    "axilla"
+  ],
+  "input": {
+    "size": 192,
+    "channels": 3,
+    "colorSpace": "grayscale-replicated",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "output": {
+    "type": "softmax",
+    "camSize": 6
+  },
+  "classes": [
+    {
+      "key": "benign",
+      "label": "Benign breast lesion",
+      "normal": false,
+      "severity": "mild",
+      "description": "Circumscribed, oval, parallel-oriented lesion with features favouring benignity."
+    },
+    {
+      "key": "malignant",
+      "label": "Suspicious malignant breast lesion",
+      "normal": false,
+      "severity": "severe",
+      "description": "Irregular, non-parallel, spiculated or posterior-shadowing lesion suspicious for malignancy."
+    },
+    {
+      "key": "normal",
+      "label": "Normal breast tissue",
+      "normal": true,
+      "severity": "none",
+      "description": "No focal breast lesion identified."
+    }
+  ],
+  "dataset": "BUSI - Breast Ultrasound Images (Al-Dhabyani et al., 2020), CC-BY-4.0",
+  "trainingImages": 622,
+  "testImages": 157,
+  "metrics": {
+    "accuracy": 0.8917,
+    "macroAuc": 0.933,
+    "perClass": {
+      "benign": {
+        "precision": 0.9091,
+        "recall": 0.9091,
+        "f1-score": 0.9091
+      },
+      "malignant": {
+        "precision": 0.878,
+        "recall": 0.8571,
+        "f1-score": 0.8675
+      },
+      "normal": {
+        "precision": 0.8571,
+        "recall": 0.8889,
+        "f1-score": 0.8727
+      }
+    },
+    "confusionMatrix": [
+      [
+        80,
+        5,
+        3
+      ],
+      [
+        5,
+        36,
+        1
+      ],
+      [
+        3,
+        0,
+        24
+      ]
+    ]
+  },
+  "trainedAt": "2026-12-01"
+}

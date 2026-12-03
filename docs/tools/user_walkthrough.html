@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>LumenDx — User Walkthrough</title>
+<link rel="stylesheet" href="doc_style.css" />
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-brand">
+    <svg width="64" height="64" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0EA5A4"/><stop offset="1" stop-color="#2563EB"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><circle cx="28" cy="28" r="15" fill="none" stroke="#fff" stroke-width="4"/><line x1="39" y1="39" x2="50" y2="50" stroke="#fff" stroke-width="5" stroke-linecap="round"/><polyline points="16,29 22,29 25,22 29,35 32,27 40,27" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div><div class="name">Lumen<span>Dx</span></div><div class="tag">Illuminating every scan</div></div>
+  </div>
+  <div>
+    <h1>User <span>Walkthrough</span></h1>
+    <p class="subtitle">A step-by-step, screen-by-screen guide for doctors, radiologists, patients, medical students and researchers — from creating your account to downloading your first report.</p>
+  </div>
+  <div class="cover-meta">
+    <div><small>Product</small><strong>LumenDx 1.0</strong></div>
+    <div><small>Time to complete</small><strong>15–30 minutes per role</strong></div>
+    <div><small>You need</small><strong>A web browser and an e-mail address</strong></div>
+  </div>
+</section>
+
+<section class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><span class="num">1</span><span class="title">Before you start<span class="desc">What you need, demo accounts, finding your way around</span></span></li>
+    <li><span class="num">2</span><span class="title">Creating an account (every role)<span class="desc">Sign-up, e-mail verification, login, forgot password</span></span></li>
+    <li><span class="num">3</span><span class="title">Doctor walkthrough<span class="desc">Patients, uploading, analysing, results, heat maps, progression, reports, Lumi</span></span></li>
+    <li><span class="num">4</span><span class="title">Radiologist walkthrough<span class="desc">Reporting workflow and audience explanations</span></span></li>
+    <li><span class="num">5</span><span class="title">Patient walkthrough<span class="desc">Your record, your scans, understanding results</span></span></li>
+    <li><span class="num">6</span><span class="title">Medical student walkthrough<span class="desc">Learning from anonymised cases</span></span></li>
+    <li><span class="num">7</span><span class="title">Researcher walkthrough<span class="desc">Technical output and model information</span></span></li>
+    <li><span class="num">8</span><span class="title">Using LumenDx on a phone</span></li>
+    <li><span class="num">9</span><span class="title">Frequently asked questions</span></li>
+  </ol>
+</section>
+
+<!-- ============================================================ 1 -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Section 1</div><h1>Before you start</h1></div>
+  <h2>What you need</h2>
+  <ul>
+    <li>A modern browser (Chrome, Edge, Firefox or Safari) on a computer, tablet or phone.</li>
+    <li>The LumenDx web address given by your organisation (for a local installation: <code>http://localhost:5173</code>).</li>
+    <li>An e-mail address you can open — a 6-digit code is sent there when you sign up or reset your password.</li>
+    <li>Doctors and radiologists: scan images as files (JPEG, PNG, WEBP, BMP or TIFF, one 2-D image each, up to 15 MB). DICOM files must first be exported as images from your viewer.</li>
+  </ul>
+  <h2>Demo accounts</h2>
+  <p>If your installation was prepared with demo data, you can explore without signing up. The password for every demo account is <span class="cred">Demo@1234</span>.</p>
+  <table>
+    <tr><th>Role</th><th>E-mail</th><th>What you'll find</th></tr>
+    <tr><td>Doctor</td><td><span class="cred">doctor@lumendx.demo</span></td><td>Five patients with chest X-ray, brain MRI, kidney CT and breast ultrasound studies</td></tr>
+    <tr><td>Radiologist</td><td><span class="cred">radiologist@lumendx.demo</span></td><td>Same studies, radiology workflow</td></tr>
+    <tr><td>Patient</td><td><span class="cred">patient@lumendx.demo</span></td><td>Ravi Kumar's record: two chest X-rays with progression</td></tr>
+    <tr><td>Medical student</td><td><span class="cred">student@lumendx.demo</span></td><td>All cases, de-identified</td></tr>
+    <tr><td>Researcher</td><td><span class="cred">researcher@lumendx.demo</span></td><td>All cases, de-identified, technical view</td></tr>
+  </table>
+  <div class="callout warn"><strong>Demo data is fictional</strong>Demo patients are invented and the images come from public research datasets. Never enter real patient information into a demo installation.</div>
+  <h2>Finding your way around</h2>
+  <ul>
+    <li><b>Sidebar (left):</b> the pages available to your role. On a phone, tap the ☰ menu button at the top-left.</li>
+    <li><b>Top bar (right):</b> your initials, name and role. Click it to open <i>My Profile</i>.</li>
+    <li><b>Ask Lumi (bottom-right):</b> the assistant that can answer any question about the app or your results.</li>
+    <li><b>Messages:</b> green and red notifications appear briefly at the top-right after each action.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Section 2</div><h1>Creating an account</h1><div class="lede">The same steps for all five roles — only the form fields change.</div></div>
+
+  <h2>2.1 Open the sign-up page</h2>
+  <div class="step"><div class="n">1</div><div class="body">Open the LumenDx address. You will see the login page. Click <b>Create an account</b> under the login button.</div></div>
+  <figure><img src="../assets/screenshots/auth_01_login.png"><figcaption>The login page — "Create an account" is below the Log in button</figcaption></figure>
+
+  <h2>2.2 Choose your role and fill in the form</h2>
+  <figure><img src="../assets/screenshots/auth_03_signup_empty.png"><figcaption>The sign-up page with the five role cards</figcaption></figure>
+  <div class="step"><div class="n">2</div><div class="body"><b>Click the card that describes you:</b> Doctor, Radiologist, Patient, Medical Student or Researcher. The selected card turns blue. Choose carefully — your role decides what you can see and do.</div></div>
+  <div class="step"><div class="n">3</div><div class="body"><b>Fill in the fields:</b>
+    <table>
+      <tr><th>Field</th><th>Who sees it</th><th>Notes</th></tr>
+      <tr><td>Full name, e-mail, phone (optional)</td><td>everyone</td><td><b>Patients:</b> use the same e-mail your doctor has on file — your scans then appear automatically.</td></tr>
+      <tr><td>Hospital / Institution or College / University</td><td>all except patients</td><td>Optional</td></tr>
+      <tr><td>Specialisation, Medical licence no.</td><td>doctors, radiologists</td><td>Optional, shown on your profile</td></tr>
+      <tr><td>Password, Confirm password</td><td>everyone</td><td>At least 8 characters with letters <i>and</i> numbers. The bar turns green when strong. Click the 👁 icon to show what you typed.</td></tr>
+    </table></div></div>
+  <figure><img src="../assets/screenshots/auth_04_signup_filled.png"><figcaption>A completed doctor sign-up form</figcaption></figure>
+  <div class="step"><div class="n">4</div><div class="body">Click <b>Create account</b>.</div></div>
+
+  <h2>2.3 Verify your e-mail with the 6-digit code</h2>
+  <figure><img src="../assets/screenshots/auth_05_otp_screen.png"><figcaption>The verification screen</figcaption></figure>
+  <div class="step"><div class="n">5</div><div class="body">Open your e-mail. You will receive <b>"Verify your LumenDx account"</b> with a 6-digit code. It is valid for <b>10 minutes</b>. Check the spam folder if it isn't in your inbox.</div></div>
+  <div class="step"><div class="n">6</div><div class="body">Type the code into the six boxes (the cursor moves on automatically) or copy the code and paste it into the first box. Click <b>Verify &amp; continue</b>.</div></div>
+  <figure><img src="../assets/screenshots/auth_06_otp_filled.png"><figcaption>Code entered — ready to verify</figcaption></figure>
+  <div class="callout tip"><strong>Didn't get the code?</strong>Wait for the countdown and click <b>Resend code</b> (possible every 45 seconds). Typed a wrong e-mail? Click <b>Edit details</b>. After 5 wrong codes you must request a new one.</div>
+  <div class="step"><div class="n">7</div><div class="body">You are now logged in and see your dashboard. A brand-new account starts empty.</div></div>
+  <figure><img src="../assets/screenshots/auth_07_new_account_dashboard.png"><figcaption>Dashboard of a newly created doctor account</figcaption></figure>
+
+  <h2>2.4 Logging in next time</h2>
+  <div class="step"><div class="n">1</div><div class="body">Open LumenDx, enter your e-mail and password, click <b>Log in</b>. No code is needed to log in.</div></div>
+  <figure><img src="../assets/screenshots/auth_02_login_filled.png"><figcaption>Logging in</figcaption></figure>
+  <p>If you never finished verifying your e-mail, LumenDx sends a new code and takes you to the verification screen automatically.</p>
+
+  <h2>2.5 Forgot your password?</h2>
+  <div class="step"><div class="n">1</div><div class="body">On the login page click <b>Forgot password?</b></div></div>
+  <div class="step"><div class="n">2</div><div class="body">Enter your registered e-mail and click <b>Send reset code</b>.</div></div>
+  <figure><img src="../assets/screenshots/auth_08_forgot_email.png"><figcaption>Requesting a reset code</figcaption></figure>
+  <div class="step"><div class="n">3</div><div class="body">Enter the 6-digit code from the e-mail <i>"Your LumenDx password reset code"</i>, type your new password twice, and click <b>Reset password</b>. You return to the login page — log in with the new password.</div></div>
+  <figure><img src="../assets/screenshots/auth_09_forgot_reset.png"><figcaption>Choosing a new password</figcaption></figure>
+</section>
+
+<!-- ============================================================ 3 DOCTOR -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Section 3</div><h1>Doctor walkthrough</h1><div class="lede">Register a patient, upload a scan, analyse it, read the result, follow progression and print the report.</div></div>
+  <div class="role-card"><span class="badge">Doctor</span><div>You can register and edit patients, upload scans, run and re-run analyses, see explanations for every audience, download images, heat maps and reports, and delete scans you uploaded.</div></div>
+
+  <h2>3.1 Your dashboard</h2>
+  <figure class="tall"><img src="../assets/screenshots/doc_01_dashboard.png"><figcaption>Doctor dashboard</figcaption></figure>
+  <ul>
+    <li><b>Hero card</b> — quick buttons: <i>Upload scan</i>, <i>Open scan library</i>, <i>What can I do here?</i></li>
+    <li><b>Statistics</b> — patients, scans, analyses and abnormal findings.</li>
+    <li><b>Recent scans</b> — click a patient name to open that scan. Result badges: <i>Normal</i> (green), <i>Abnormal · score</i> (red), <i>Preliminary</i> (amber), <i>Not analysed</i> (grey).</li>
+    <li><b>Scans by modality</b> — how many X-ray, CT, MRI and ultrasound studies exist.</li>
+  </ul>
+
+  <h2>3.2 Register a new patient</h2>
+  <div class="step"><div class="n">1</div><div class="body">Click <b>Patients</b> in the sidebar.</div></div>
+  <figure><img src="../assets/screenshots/doc_02_patients.png"><figcaption>Patient list — search by ID, name or e-mail</figcaption></figure>
+  <div class="step"><div class="n">2</div><div class="body">Click <b>New patient</b> (top-right). Enter at least the full name; add date of birth, gender, blood group, phone, e-mail (lets the patient see their own record later), address, medical history and allergies.</div></div>
+  <figure><img src="../assets/screenshots/doc_03_new_patient_modal.png"><figcaption>New patient form</figcaption></figure>
+  <div class="step"><div class="n">3</div><div class="body">Click <b>Register patient</b>. LumenDx assigns a patient ID such as <b>LDX-000006</b> and opens the patient's page.</div></div>
+  <figure><img src="../assets/screenshots/doc_04_new_patient_detail.png"><figcaption>The new patient's page</figcaption></figure>
+
+  <h2>3.3 Upload a scan</h2>
+  <p>The upload page has three steps. Each step unlocks only after the previous one is finished, so a scan can't be attached to the wrong patient by accident.</p>
+  <div class="step"><div class="n">1</div><div class="body">Click <b>Upload Scan</b> in the sidebar (or <i>Upload scan</i> on a patient's page, which pre-selects that patient).</div></div>
+  <figure><img src="../assets/screenshots/doc_06_upload_step1_search.png"><figcaption>Step 1 — choose patient</figcaption></figure>
+  <div class="step"><div class="n">2</div><div class="body"><b>Find the patient:</b> type the patient ID (e.g. <code>LDX-000006</code>) or name in the search box and click the right result.</div></div>
+  <figure><img src="../assets/screenshots/doc_07_upload_search_result.png"><figcaption>Searching by name</figcaption></figure>
+  <div class="step"><div class="n">3</div><div class="body"><b>Check the patient details</b> shown on screen — name, ID, age, gender, date of birth, contact. When they match, tick <b>"I have verified the patient details"</b>. The box turns green.</div></div>
+  <div class="step"><div class="n">4</div><div class="body"><b>Select the image type:</b> X-Ray, CT Scan, MRI Scan or Ultrasound. Enter the <b>body part</b> (e.g. <i>Chest PA</i>, <i>Brain axial T1</i>, <i>Right breast</i>, <i>Kidney</i>), the study date and, optionally, clinical notes such as symptoms.</div></div>
+  <div class="callout tip"><strong>Always enter the body part</strong>It decides which specialist AI model is used: chest X-rays, brain MRI, breast ultrasound and kidney/abdominal CT each have a dedicated deep-learning model. Do <b>not</b> type the patient's name or other identifying details in the clinical notes.</div>
+  <div class="step"><div class="n">5</div><div class="body"><b>Add the image:</b> drag the file onto the dashed box or click it to browse. A preview appears with the file name and size. Use the ✕ to choose a different file.</div></div>
+  <figure class="tall"><img src="../assets/screenshots/doc_09_upload_ready.png"><figcaption>All three steps complete</figcaption></figure>
+  <div class="step"><div class="n">6</div><div class="body">Click <b>Upload scan</b>. You are taken straight to the scan's analysis page.</div></div>
+
+  <h2>3.4 Analyse the scan</h2>
+  <figure><img src="../assets/screenshots/doc_10_ready_for_analysis.png"><figcaption>Ready for analysis — the quality check is shown first</figcaption></figure>
+  <div class="step"><div class="n">1</div><div class="body">Look at the <b>Image quality check</b> card: blur %, sharpness, brightness and contrast. Green means the image is suitable.</div></div>
+  <div class="step"><div class="n">2</div><div class="body">Click <b>Analyse image</b>. A progress panel shows each step. Specialist models answer within seconds; the full AI narrative can take up to a minute when the AI service is busy.</div></div>
+  <figure><img src="../assets/screenshots/doc_11_analysing.png"><figcaption>Analysis in progress</figcaption></figure>
+
+  <h3>If the image is blurry</h3>
+  <figure><img src="../assets/screenshots/doc_14_quality_gate_failed.png"><figcaption>The quality gate stops the analysis and shows how blurry the image is</figcaption></figure>
+  <p>If the image is more than <b>55 % blurry</b>, too dark, too bright or too low in contrast, LumenDx tells you exactly what is wrong. Choose <b>Cancel</b> and upload a sharper image (recommended), or click <b>Analyse anyway</b> — the result and the report will then be marked "Below threshold (override) — interpret with caution".</p>
+
+  <h2>3.5 Read the result</h2>
+  <figure><img src="../assets/screenshots/doc_12_analysis_result.png"><figcaption>Result: heat map on the left, verdict and findings on the right</figcaption></figure>
+  <table>
+    <tr><th style="width:28%">What you see</th><th>How to read it</th></tr>
+    <tr><td>Verdict card</td><td>Green = no significant abnormality; red = the main abnormality. The circle is the <b>severity score</b>: 0 = normal, 100 = critical.</td></tr>
+    <tr><td>Detected abnormalities</td><td>Each finding shows its <b>severity</b> (mild/moderate/severe), <b>confidence</b> bar (how sure the AI is), <b>location</b> and a short description. The small tag shows who found it: <i>CNN + Vision AI</i> (both agree — strongest), <i>Specialist CNN</i>, <i>Vision AI</i>.</td></tr>
+    <tr><td>Yellow banner</td><td>The vision AI was busy, so only the specialist model (or a preliminary screening) answered. Click <b>Re-analyse</b> later for the full report.</td></tr>
+    <tr><td>Viewer buttons</td><td><b>Original</b>, <b>Heat map</b> (red/yellow = where the AI focused most, blue = little attention) and <b>Compare</b> (side by side).</td></tr>
+  </table>
+  <div class="step"><div class="n">1</div><div class="body"><b>Click a finding</b> to outline its region on the image with an amber box.</div></div>
+  <div class="fig-row">
+    <figure><img src="../assets/screenshots/doc_17_mri_finding_highlight.png"><figcaption>A selected finding highlighted</figcaption></figure>
+    <figure><img src="../assets/screenshots/doc_18_mri_compare.png"><figcaption>Compare view</figcaption></figure>
+  </div>
+  <div class="step"><div class="n">2</div><div class="body"><b>Scroll down</b> for the specialist model's probabilities, impression, explanation, differential diagnosis, recommendations, progression, similar cases and glossary.</div></div>
+  <figure><img src="../assets/screenshots/doc_19_specialist_panel.png"><figcaption>Specialist deep-learning model panel with consensus</figcaption></figure>
+  <figure class="tall"><img src="../assets/screenshots/doc_13_analysis_full.png"><figcaption>The complete result page</figcaption></figure>
+
+  <h2>3.6 Follow progression over time</h2>
+  <p>Upload a newer scan of the same patient with the <b>same image type</b> and analyse it. LumenDx compares it with the previous one automatically.</p>
+  <figure><img src="../assets/screenshots/doc_20_progression.png"><figcaption>Disease progression panel</figcaption></figure>
+  <ul>
+    <li><b>Positive progression</b> (green) — improving or resolved.</li>
+    <li><b>Negative progression</b> (red) — worsening or a new abnormality.</li>
+    <li><b>Stable</b> (blue) — change smaller than 5 points.</li>
+    <li>The percentage is the change in severity score; the list underneath names which findings changed.</li>
+  </ul>
+  <p>The patient's page shows all studies on the <b>Severity trend</b> chart — click any point to open that scan.</p>
+  <figure class="tall"><img src="../assets/screenshots/doc_05_patient_detail_trend.png"><figcaption>Patient page with severity trend</figcaption></figure>
+
+  <h2>3.7 Download the image, heat map or report</h2>
+  <p>At the top of the analysis page: <b>Image</b> downloads the original, <b>Heat map</b> the PNG overlay, <b>Download report</b> a professional PDF. The trash icon deletes the scan (only if you uploaded it).</p>
+  <div class="fig-row">
+    <figure><img src="../assets/screenshots/report_page_1.png"><figcaption>Report — page 1</figcaption></figure>
+    <figure><img src="../assets/screenshots/report_page_2.png"><figcaption>Report — page 2</figcaption></figure>
+  </div>
+
+  <h2>3.8 Other image types</h2>
+  <div class="fig-row">
+    <figure><img src="../assets/screenshots/doc_21_kidney_ct.png"><figcaption>Kidney CT</figcaption></figure>
+    <figure><img src="../assets/screenshots/doc_22_breast_us.png"><figcaption>Breast ultrasound</figcaption></figure>
+  </div>
+
+  <h2>3.9 Ask Lumi</h2>
+  <div class="step"><div class="n">1</div><div class="body">Click <b>Ask Lumi</b> (bottom-right). On an analysis page Lumi already knows which scan you are viewing ("Discussing: …").</div></div>
+  <div class="step"><div class="n">2</div><div class="body">Click a suggested question or type your own and press Enter. Buttons labelled <i>Ask Lumi</i> next to result sections send a ready-made question about that section.</div></div>
+  <div class="fig-row">
+    <figure><img src="../assets/screenshots/doc_23_chat_open.png"><figcaption>Lumi opened on an analysis</figcaption></figure>
+    <figure><img src="../assets/screenshots/doc_25_chat_followup.png"><figcaption>Answers about the result and about concepts</figcaption></figure>
+  </div>
+
+  <h2>3.10 Scan library, AI models and profile</h2>
+  <figure><img src="../assets/screenshots/doc_26_scan_library.png"><figcaption>Scan library — filter by image type, click a card to open it</figcaption></figure>
+  <figure class="tall"><img src="../assets/screenshots/doc_27_ai_models.png"><figcaption>AI Models — which model is used for which images and how accurate it is</figcaption></figure>
+  <figure><img src="../assets/screenshots/doc_28_profile.png"><figcaption>My Profile — update details or change your password</figcaption></figure>
+</section>
+
+<!-- ============================================================ 4 RAD -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Section 4</div><h1>Radiologist walkthrough</h1></div>
+  <div class="role-card"><span class="badge">Radiologist</span><div>You have the same tools as a doctor — patients, uploads, analyses, re-analysis, reports — with explanations focused on imaging findings.</div></div>
+  <figure><img src="../assets/screenshots/rad_01_dashboard.png"><figcaption>Radiologist dashboard</figcaption></figure>
+  <h2>Recommended reporting workflow</h2>
+  <div class="step"><div class="n">1</div><div class="body">Open the scan from the dashboard or Scan Library. Check the image-quality metrics first.</div></div>
+  <div class="step"><div class="n">2</div><div class="body">Review the <b>heat map</b> and <b>Compare</b> view: does the highlighted region correspond to a real abnormality?</div></div>
+  <div class="step"><div class="n">3</div><div class="body">Check the <b>Specialist deep-learning model</b> panel and its <b>consensus</b> chip. "Disagree" means the CNN and the vision AI reached different conclusions — read carefully.</div></div>
+  <div class="step"><div class="n">4</div><div class="body">Use <b>Re-analyse</b> if the result is preliminary or after correcting body part information.</div></div>
+  <div class="step"><div class="n">5</div><div class="body">Use the audience switch in <b>Explanation for…</b> to see exactly what the referring doctor, the patient, a student or a researcher will read.</div></div>
+  <figure><img src="../assets/screenshots/rad_02_audience_switch.png"><figcaption>Switching the explanation to the patient's version</figcaption></figure>
+  <div class="step"><div class="n">6</div><div class="body"><b>Download report</b>, review it, and sign on the "Reporting Radiologist" line.</div></div>
+</section>
+
+<!-- ============================================================ 5 PATIENT -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Section 5</div><h1>Patient walkthrough</h1><div class="lede">See your own scans and understand your results in plain language.</div></div>
+  <div class="role-card"><span class="badge">Patient</span><div>You can view and download <b>only your own</b> scans, results and reports. You cannot upload or change anything — your doctor does that.</div></div>
+  <h2>5.1 Getting access to your record</h2>
+  <div class="step"><div class="n">1</div><div class="body">Sign up as <b>Patient</b> (Section 2) using the <b>same e-mail address your doctor has on file</b>.</div></div>
+  <div class="step"><div class="n">2</div><div class="body">After verifying your e-mail, your account is linked to your medical record automatically. If nothing appears, ask your doctor to add your e-mail to your patient record.</div></div>
+  <h2>5.2 Your dashboard</h2>
+  <figure class="tall"><img src="../assets/screenshots/pat_01_dashboard.png"><figcaption>Patient dashboard — only your own numbers and scans</figcaption></figure>
+  <h2>5.3 My Health Record</h2>
+  <figure class="tall"><img src="../assets/screenshots/pat_02_health_record.png"><figcaption>Your details, severity trend and scans</figcaption></figure>
+  <p>The <b>Severity trend</b> shows how your results changed between scans: lower is better (0 = normal).</p>
+  <h2>5.4 My Scans and results</h2>
+  <figure><img src="../assets/screenshots/pat_03_my_scans.png"><figcaption>My Scans</figcaption></figure>
+  <div class="step"><div class="n">1</div><div class="body">Click a scan to open it. You see the image, the heat map and the AI result.</div></div>
+  <figure><img src="../assets/screenshots/pat_04_result.png"><figcaption>A result as the patient sees it</figcaption></figure>
+  <div class="step"><div class="n">2</div><div class="body">Scroll to <b>Explanation for Patient</b> — written in simple, calm language.</div></div>
+  <figure><img src="../assets/screenshots/pat_05_explanation.png"><figcaption>Plain-language explanation</figcaption></figure>
+  <div class="step"><div class="n">3</div><div class="body">Unsure about a word? Click <b>Ask Lumi</b> and ask, e.g. "What does lung opacity mean?" or "Is my result getting better?"</div></div>
+  <div class="step"><div class="n">4</div><div class="body">Click <b>Download report</b> to save the PDF for your records or to share with another doctor.</div></div>
+  <div class="callout warn"><strong>Important</strong>The AI result is not a diagnosis. Always discuss your results and any treatment with your doctor.</div>
+</section>
+
+<!-- ============================================================ 6 STUDENT -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Section 6</div><h1>Medical student walkthrough</h1><div class="lede">Learn from real, de-identified imaging cases.</div></div>
+  <div class="role-card"><span class="badge">Medical student</span><div>You can view, analyse and download every case, but patients are anonymised: names appear as "Anonymised Patient LDX-…", and date of birth, contact details and history are hidden. You cannot upload or edit.</div></div>
+  <figure><img src="../assets/screenshots/stu_01_dashboard.png"><figcaption>Student dashboard</figcaption></figure>
+  <h2>6.1 Browse case records</h2>
+  <div class="step"><div class="n">1</div><div class="body">Click <b>Case Records</b>. Search by case ID only (e.g. <code>LDX-000002</code>) — names are confidential.</div></div>
+  <figure><img src="../assets/screenshots/stu_02_case_records.png"><figcaption>De-identified case records</figcaption></figure>
+  <h2>6.2 Study a case</h2>
+  <div class="step"><div class="n">2</div><div class="body">Open a case or a scan from the Scan Library. Before reading the AI result, look at the original image and try to describe it yourself.</div></div>
+  <figure><img src="../assets/screenshots/stu_03_case_view.png"><figcaption>A brain MRI case</figcaption></figure>
+  <div class="step"><div class="n">3</div><div class="body">Compare your reading with the findings and the heat map, then read <b>Explanation for Medical Student</b> — anatomy, classic signs and learning points — and the <b>Key terms</b> glossary.</div></div>
+  <figure><img src="../assets/screenshots/stu_04_explanation.png"><figcaption>Educational explanation</figcaption></figure>
+  <div class="step"><div class="n">4</div><div class="body">Ask Lumi follow-up questions, e.g. "How do I tell a glioma from a meningioma on MRI?"</div></div>
+</section>
+
+<!-- ============================================================ 7 RESEARCHER -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Section 7</div><h1>Researcher walkthrough</h1></div>
+  <div class="role-card"><span class="badge">Researcher</span><div>Same de-identified access as students, with technical explanations: model architecture, probability distributions, accuracy, AUC and limitations.</div></div>
+  <figure><img src="../assets/screenshots/res_01_dashboard.png"><figcaption>Researcher dashboard</figcaption></figure>
+  <div class="step"><div class="n">1</div><div class="body">Open any case and scroll to the <b>Specialist deep-learning model</b> panel for the full class-probability distribution and the consensus between engines.</div></div>
+  <div class="step"><div class="n">2</div><div class="body">Read <b>Explanation for Researcher</b> for model details and caveats.</div></div>
+  <figure><img src="../assets/screenshots/res_02_explanation.png"><figcaption>Technical explanation</figcaption></figure>
+  <div class="step"><div class="n">3</div><div class="body">Open <b>AI Models</b> for datasets, architectures and test metrics of every model.</div></div>
+  <figure><img src="../assets/screenshots/res_03_ai_models.png"><figcaption>AI Models page</figcaption></figure>
+  <div class="step"><div class="n">4</div><div class="body">Download heat maps and reports (de-identified) for your analysis. The PDF report includes the model's probabilities and consensus.</div></div>
+</section>
+
+<!-- ============================================================ 8 MOBILE -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Section 8</div><h1>Using LumenDx on a phone</h1></div>
+  <div class="fig-row">
+    <figure class="phone"><img src="../assets/screenshots/mobile_01_login.png"><figcaption>Login on a phone</figcaption></figure>
+    <figure class="phone"><img src="../assets/screenshots/mobile_02_dashboard.png"><figcaption>Dashboard on a phone</figcaption></figure>
+  </div>
+  <ul>
+    <li>Tap ☰ (top-left) to open the menu; tap outside it to close.</li>
+    <li>On the analysis page, the image appears first; scroll down for the results.</li>
+    <li>Lumi opens full-screen; the round button at the bottom-right opens it.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 9 FAQ -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Section 9</div><h1>Frequently asked questions</h1></div>
+  <table>
+    <tr><th style="width:36%">Question</th><th>Answer</th></tr>
+    <tr><td>I didn't receive the verification code.</td><td>Check spam; wait 45 s and click <i>Resend code</i>; make sure the e-mail is correct (<i>Edit details</i>).</td></tr>
+    <tr><td>The code says "expired".</td><td>Codes last 10 minutes and stop working after 5 wrong attempts. Request a new one.</td></tr>
+    <tr><td>I'm a patient and see no scans.</td><td>Your account links by e-mail. Ask your doctor to put your e-mail on your patient record.</td></tr>
+    <tr><td>Why can't I upload?</td><td>Only doctors and radiologists can upload scans.</td></tr>
+    <tr><td>My image was rejected as "multi-frame / 3-D".</td><td>Export a single slice as PNG or JPEG from your image viewer.</td></tr>
+    <tr><td>The result says "Specialist model only" or "Preliminary".</td><td>The vision AI was busy. Click <i>Re-analyse</i> after a minute.</td></tr>
+    <tr><td>No specialist model panel appeared.</td><td>Enter the body part when uploading (e.g. "Chest", "Brain", "Breast", "Kidney"). Other anatomy is analysed by the vision AI only.</td></tr>
+    <tr><td>The heat map is blue everywhere.</td><td>The image was judged normal — there is no abnormality to focus on.</td></tr>
+    <tr><td>What does the confidence % mean?</td><td>How certain the AI is about a finding. It is not the probability that you have the disease.</td></tr>
+    <tr><td>What does positive / negative progression mean?</td><td>Positive = getting better (score down or resolved); negative = getting worse or new abnormality.</td></tr>
+    <tr><td>Can other users see my identity?</td><td>Students and researchers see only anonymised data; similar-case insight never reveals other patients.</td></tr>
+    <tr><td>Is the AI result a diagnosis?</td><td>No. It supports clinicians; a qualified doctor must confirm every finding.</td></tr>
+  </table>
+</section>
+
+</body>
+</html>

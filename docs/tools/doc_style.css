@@ -1,0 +1,98 @@
+/* Print stylesheet shared by the LumenDx documentation PDFs (rendered with Chromium). */
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+:root {
+  --primary: #2563eb; --primary-dark: #1d4ed8; --teal: #0ea5a4; --ink: #0f2a43; --text: #2b3f55;
+  --muted: #64748b; --line: #dbe3ec; --soft: #f3f7fb; --warn: #b45309; --danger: #dc2626; --ok: #16a34a;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif; color: var(--text); font-size: 10.4pt; line-height: 1.58; }
+h1, h2, h3, h4 { color: var(--ink); line-height: 1.25; margin: 0; }
+p { margin: 0 0 8pt; }
+a { color: var(--primary); text-decoration: none; }
+code, .mono { font-family: Consolas, 'Courier New', monospace; font-size: 8.8pt; background: #eef2f7; padding: 1px 4px; border-radius: 3px; color: #0b3b66; }
+pre { font-family: Consolas, 'Courier New', monospace; font-size: 8.4pt; background: #0f2a43; color: #e2ecf7; padding: 10pt 12pt; border-radius: 6pt; white-space: pre-wrap; margin: 6pt 0 10pt; line-height: 1.45; page-break-inside: avoid; }
+strong { color: var(--ink); }
+
+/* ---------- cover ---------- */
+.cover { height: 257mm; display: flex; flex-direction: column; justify-content: space-between; padding: 14mm 6mm 6mm; page-break-after: always;
+  background: radial-gradient(circle at 85% 15%, rgba(14,165,164,.18), transparent 45%), radial-gradient(circle at 10% 90%, rgba(37,99,235,.16), transparent 50%); border-radius: 10pt; }
+.cover-brand { display: flex; align-items: center; gap: 14pt; }
+.cover-brand .name { font-size: 26pt; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+.cover-brand .name span { color: var(--primary); }
+.cover-brand .tag { font-size: 9pt; letter-spacing: .16em; color: var(--teal); font-weight: 700; text-transform: uppercase; }
+.cover h1 { font-size: 34pt; letter-spacing: -.02em; margin-bottom: 10pt; }
+.cover h1 span { color: var(--primary); }
+.cover .subtitle { font-size: 13pt; color: var(--muted); max-width: 140mm; }
+.cover-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10pt; }
+.cover-meta div { background: rgba(255,255,255,.85); border: 1px solid var(--line); border-radius: 8pt; padding: 8pt 10pt; }
+.cover-meta small { display: block; color: var(--muted); font-size: 7.5pt; text-transform: uppercase; letter-spacing: .08em; }
+.cover-meta strong { font-size: 10pt; }
+
+/* ---------- table of contents ---------- */
+.toc { page-break-after: always; }
+.toc h2 { font-size: 20pt; margin-bottom: 8pt; }
+.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: none; }
+.toc li { display: flex; gap: 10pt; padding: 3.5pt 0; border-bottom: 1px dashed var(--line); }
+.toc li .num { color: var(--teal); font-weight: 800; width: 26pt; }
+.toc li .title { font-weight: 700; color: var(--ink); }
+.toc li .desc { color: var(--muted); font-size: 9pt; display: block; font-weight: 400; }
+
+/* ---------- chapters ---------- */
+.chapter { page-break-before: always; }
+.chapter-head { border-bottom: 3px solid var(--primary); padding-bottom: 8pt; margin-bottom: 14pt; }
+.chapter-head .kicker { color: var(--teal); font-weight: 800; letter-spacing: .14em; font-size: 8.5pt; text-transform: uppercase; }
+.chapter-head h1 { font-size: 22pt; margin-top: 2pt; }
+.chapter-head .lede { color: var(--muted); font-size: 11pt; margin-top: 4pt; font-style: italic; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt; padding-left: 8pt; border-left: 4px solid var(--teal); page-break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; page-break-after: avoid; }
+h4 { font-size: 10.4pt; margin: 8pt 0 3pt; color: var(--primary-dark); page-break-after: avoid; }
+ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+li { margin-bottom: 2pt; }
+
+/* ---------- figures ---------- */
+figure { margin: 8pt 0 12pt; page-break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 165mm; border: 1px solid var(--line); border-radius: 6pt; box-shadow: 0 2pt 8pt rgba(15,42,67,.08); }
+figure.tall img { max-height: 225mm; }
+figure.small img { max-width: 70%; }
+figure.phone img { max-height: 120mm; }
+figcaption { font-size: 8.6pt; color: var(--muted); margin-top: 4pt; font-style: italic; }
+.fig-row { display: flex; gap: 8pt; page-break-inside: avoid; }
+.fig-row figure { flex: 1; }
+
+/* ---------- callouts & tables ---------- */
+.callout { border-radius: 6pt; padding: 8pt 11pt; margin: 8pt 0 10pt; border-left: 4px solid; page-break-inside: avoid; }
+.callout strong:first-child { display: block; margin-bottom: 2pt; }
+.note { background: #eaf1fe; border-color: var(--primary); }
+.tip { background: #e6f7f7; border-color: var(--teal); }
+.warn { background: #fff6e5; border-color: var(--warn); }
+.story { background: #f8f5ff; border-color: #7c3aed; font-style: italic; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 9pt; page-break-inside: auto; }
+th { background: var(--primary); color: #fff; text-align: left; padding: 5pt 7pt; font-weight: 700; }
+td { padding: 5pt 7pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:nth-child(even) td { background: var(--soft); }
+tr { page-break-inside: avoid; }
+
+/* ---------- steps (walkthrough) ---------- */
+.step { display: flex; gap: 10pt; margin: 8pt 0; page-break-inside: avoid; }
+.step .n { flex: 0 0 22pt; height: 22pt; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 10pt; }
+.step .body { flex: 1; }
+.role-card { display: flex; gap: 10pt; align-items: center; background: var(--soft); border: 1px solid var(--line); border-radius: 8pt; padding: 10pt 12pt; margin: 6pt 0 12pt; }
+.role-card .badge { background: var(--primary); color: #fff; font-weight: 800; border-radius: 6pt; padding: 4pt 10pt; font-size: 9pt; white-space: nowrap; }
+.cred { font-family: Consolas, monospace; background: #0f2a43; color: #fff; padding: 2pt 6pt; border-radius: 4pt; font-size: 9pt; }
+
+/* ---------- diagrams (pure HTML/CSS) ---------- */
+.flow { display: flex; align-items: stretch; gap: 0; margin: 10pt 0 14pt; page-break-inside: avoid; flex-wrap: wrap; row-gap: 8pt; }
+.flow .box { flex: 1; min-width: 26mm; background: #fff; border: 1.5px solid var(--primary); border-radius: 6pt; padding: 6pt; text-align: center; font-size: 8.4pt; font-weight: 600; color: var(--ink); display: flex; align-items: center; justify-content: center; }
+.flow .box.teal { border-color: var(--teal); background: #e6f7f7; }
+.flow .box.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+.flow .arrow { flex: 0 0 14pt; display: flex; align-items: center; justify-content: center; color: var(--muted); font-weight: 800; }
+.layers { display: grid; gap: 5pt; margin: 8pt 0 12pt; page-break-inside: avoid; }
+.layers div { border-radius: 6pt; padding: 7pt 10pt; font-size: 9pt; border: 1px solid var(--line); }
+.layers b { color: var(--ink); }
+.l1 { background: #eaf1fe; } .l2 { background: #e6f7f7; } .l3 { background: #f5f3ff; } .l4 { background: #fff6e5; } .l5 { background: #f1f5f9; }
+.formula { background: #fff; border: 1px dashed var(--primary); border-radius: 6pt; padding: 8pt 12pt; text-align: center; font-family: 'Cambria Math', Cambria, serif; font-size: 11.5pt; color: var(--ink); margin: 6pt 0 10pt; page-break-inside: avoid; }
+.two-col { columns: 2; column-gap: 14pt; }
+.kv { display: grid; grid-template-columns: 38% 62%; border: 1px solid var(--line); border-radius: 6pt; overflow: hidden; margin: 6pt 0 12pt; font-size: 9pt; page-break-inside: avoid; }
+.kv div { padding: 4pt 8pt; border-bottom: 1px solid var(--line); }
+.kv div:nth-child(odd) { background: var(--soft); font-weight: 700; color: var(--ink); }

@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>LumenDx — Product Documentation</title>
+<link rel="stylesheet" href="doc_style.css" />
+</head>
+<body>
+
+<!-- ======================================================= COVER -->
+<section class="cover">
+  <div class="cover-brand">
+    <svg width="64" height="64" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0EA5A4"/><stop offset="1" stop-color="#2563EB"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><circle cx="28" cy="28" r="15" fill="none" stroke="#fff" stroke-width="4"/><line x1="39" y1="39" x2="50" y2="50" stroke="#fff" stroke-width="5" stroke-linecap="round"/><polyline points="16,29 22,29 25,22 29,35 32,27 40,27" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <div><div class="name">Lumen<span>Dx</span></div><div class="tag">Illuminating every scan</div></div>
+  </div>
+  <div>
+    <h1>Product <span>Documentation</span></h1>
+    <p class="subtitle">The complete story of LumenDx — every screen, every algorithm, every safeguard — from the moment a user opens the website to the moment a signed diagnostic report leaves the printer.</p>
+  </div>
+  <div class="cover-meta">
+    <div><small>Product</small><strong>LumenDx AI-assisted medical imaging</strong></div>
+    <div><small>Version</small><strong>1.0 · December 2026</strong></div>
+    <div><small>Audience</small><strong>Product, engineering, clinical &amp; academic stakeholders</strong></div>
+  </div>
+</section>
+
+<!-- ======================================================= TOC -->
+<section class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><span class="num">P</span><span class="title">Prologue — Why LumenDx exists<span class="desc">The problem, the idea, the name and the logo</span></span></li>
+    <li><span class="num">1</span><span class="title">The cast — five kinds of users<span class="desc">Roles, permissions and how each role experiences the same scan</span></span></li>
+    <li><span class="num">2</span><span class="title">Opening the door — accounts &amp; security<span class="desc">Login, sign-up with OTP, password reset, sessions, rate limits</span></span></li>
+    <li><span class="num">3</span><span class="title">A tour of every page<span class="desc">Dashboard, patients, upload, library, analysis, Lumi, AI models, profile, mobile</span></span></li>
+    <li><span class="num">4</span><span class="title">The journey of an image<span class="desc">Upload validation, 2-D check, quality algorithm, storage</span></span></li>
+    <li><span class="num">5</span><span class="title">The thinking machine — the analysis pipeline<span class="desc">Specialist CNNs, Mistral vision, fusion, fall-backs</span></span></li>
+    <li><span class="num">6</span><span class="title">Making the invisible visible — Grad-CAM heat maps<span class="desc">Mathematics and rendering of the attention maps</span></span></li>
+    <li><span class="num">7</span><span class="title">Memory — progression &amp; similar cases<span class="desc">Formulas for change over time and anonymous case matching</span></span></li>
+    <li><span class="num">8</span><span class="title">The report<span class="desc">Every section of the PDF and how it is laid out</span></span></li>
+    <li><span class="num">9</span><span class="title">Lumi — the assistant<span class="desc">Prompting, context, offline answers</span></span></li>
+    <li><span class="num">10</span><span class="title">The models behind the curtain<span class="desc">Sources, datasets, training, metrics, limitations</span></span></li>
+    <li><span class="num">11</span><span class="title">Where the data lives<span class="desc">Collections, fields, GridFS, privacy serialisation</span></span></li>
+    <li><span class="num">12</span><span class="title">Architecture, resilience &amp; deployment<span class="desc">Layers, services, free-tier hosting, never-stop design</span></span></li>
+    <li><span class="num">13</span><span class="title">Proving it works — quality assurance<span class="desc">Automated test suite</span></span></li>
+    <li><span class="num">E</span><span class="title">Epilogue — limits, responsibilities and the road ahead</span></li>
+    <li><span class="num">A</span><span class="title">Appendices — API, configuration, glossary</span></li>
+  </ol>
+</section>
+
+<!-- ======================================================= PROLOGUE -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Prologue</div><h1>Why LumenDx exists</h1><div class="lede">Every scan holds an answer. The challenge is seeing it quickly, explaining it clearly, and following it over time.</div></div>
+
+  <div class="callout story"><strong>A Monday morning</strong>Dr. Ananya Rao, a pulmonologist, has forty chest X-rays waiting. Her radiology colleague Dr. Vikram Menon is reporting MRIs for three hospitals. Her patient Ravi Kumar wants to understand why he was called back for a second X-ray. A medical student, Priya, wants to learn what a glioma looks like on MRI, and a researcher, Dr. Arjun Patel, wants to know how reliable AI really is on ultrasound. Five people, one image archive, five completely different needs.</div>
+
+  <p>LumenDx was designed for exactly that morning. It is a single, secure web application in which clinicians upload two-dimensional X-ray, CT, MRI and ultrasound images; the system checks whether each image is good enough to be analysed; specialist deep-learning models and a vision language model inspect the image together; and the result is returned as findings with confidence scores, a heat map showing <em>where</em> the AI looked, a comparison with the patient's previous study, an anonymous hint when other patients showed the same pattern, a printable professional report, and an assistant that can explain any of it in the language each person understands.</p>
+
+  <h2>Design principles</h2>
+  <table>
+    <tr><th style="width:28%">Principle</th><th>What it means in the product</th></tr>
+    <tr><td><b>Clinician in control</b></td><td>AI never "diagnoses". Every screen, the report and the assistant state that results must be confirmed by a qualified professional. Only doctors and radiologists can add images.</td></tr>
+    <tr><td><b>Explain, don't just predict</b></td><td>Every finding carries a confidence, a severity, a location, a description, a heat map and a role-specific explanation.</td></tr>
+    <tr><td><b>Privacy by design</b></td><td>Patients see only their own records; students and researchers see de-identified data; similar-case insight never reveals who the other patients are.</td></tr>
+    <tr><td><b>Never stop working</b></td><td>Rate-limited free AI is wrapped in queues, retries, key and model rotation and two independent fall-back engines.</td></tr>
+    <tr><td><b>Free to run</b></td><td>The whole stack runs on free tiers: Vercel, Render, MongoDB Atlas, Brevo, Mistral and UptimeRobot.</td></tr>
+  </table>
+
+  <h2>The name and the logo</h2>
+  <p><b>LumenDx</b> joins <i>lumen</i> — Latin for light, and the unit of luminous flux — with <i>Dx</i>, the universal medical abbreviation for diagnosis. The tagline <b>"Illuminating every scan"</b> states the promise: shed light on what an image contains.</p>
+  <p>The logo is a rounded square with a teal-to-blue gradient (teal <code>#0EA5A4</code> for health and calm, blue <code>#2563EB</code> for trust and technology). Inside sits a <b>magnifying lens</b> — examination and insight — through which runs a <b>pulse line</b>, the heartbeat of the patient behind every image. The same vector mark is drawn in the web app, the favicon, the e-mails and, line by line with PDF drawing commands, on every page of the generated report.</p>
+</section>
+
+<!-- ======================================================= 1 CAST -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Chapter 1</div><h1>The cast — five kinds of users</h1><div class="lede">The same scan, five different stories.</div></div>
+
+  <table>
+    <tr><th>Role</th><th>Who</th><th>Purpose in LumenDx</th></tr>
+    <tr><td><b>Doctor</b></td><td>Treating physician</td><td>Registers patients, uploads scans, gets AI second opinions, follows progression, prints reports.</td></tr>
+    <tr><td><b>Radiologist</b></td><td>Imaging specialist</td><td>Uploads and interprets studies, reviews heat maps and model consensus, issues reports.</td></tr>
+    <tr><td><b>Patient</b></td><td>Person being treated</td><td>Views and downloads only their own scans, results and reports, in plain language.</td></tr>
+    <tr><td><b>Medical student</b></td><td>Learner</td><td>Studies de-identified real cases with educational explanations.</td></tr>
+    <tr><td><b>Researcher</b></td><td>Scientist / data analyst</td><td>Explores de-identified cases with technical model output and limitations.</td></tr>
+  </table>
+
+  <h2>Permission matrix</h2>
+  <table>
+    <tr><th>Capability</th><th>Doctor</th><th>Radiologist</th><th>Patient</th><th>Student</th><th>Researcher</th></tr>
+    <tr><td>Register / edit patients</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>Search patients by name</td><td>✓</td><td>✓</td><td>—</td><td>ID only</td><td>ID only</td></tr>
+    <tr><td>See identity (name, DOB, contact, history)</td><td>✓</td><td>✓</td><td>own</td><td>✗</td><td>✗</td></tr>
+    <tr><td>Upload scans</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td></tr>
+    <tr><td>Delete a scan</td><td>uploader</td><td>uploader</td><td>✗</td><td>✗</td><td>✗</td></tr>
+    <tr><td>View &amp; download scans, heat maps, reports</td><td>all</td><td>all</td><td>own</td><td>de-identified</td><td>de-identified</td></tr>
+    <tr><td>Run analysis</td><td>✓</td><td>✓</td><td>own</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Re-analyse a completed analysis</td><td>✓</td><td>✓</td><td colspan="3">only when the result is preliminary (offline or CNN-only)</td></tr>
+    <tr><td>See explanations for all five audiences</td><td>✓</td><td>✓</td><td colspan="3">own role only</td></tr>
+  </table>
+
+  <div class="callout note"><strong>Enforced twice</strong>The interface hides what a role cannot use, but every rule is also enforced on the server: <code>authorizeRoles()</code> guards clinician-only routes, <code>accessService</code> scopes every patient, image and analysis query, and <code>serialisePatient()</code> strips identity fields before data leaves the API. A user who crafts requests by hand gains nothing.</div>
+
+  <h2>One scan, five explanations</h2>
+  <p>When an image is analysed, the AI writes five explanations at once — one per audience — and LumenDx stores all five. The API returns only the requester's own explanation (doctors and radiologists receive all five and can switch between them):</p>
+  <table>
+    <tr><th>Audience</th><th>Style the AI is instructed to use</th></tr>
+    <tr><td>Doctor</td><td>Clinical significance and management pointers</td></tr>
+    <tr><td>Radiologist</td><td>Detailed imaging description, technique, signs, measurements if estimable</td></tr>
+    <tr><td>Patient</td><td>Simple, calm, jargon-free; no alarming tone; advise talking to the doctor</td></tr>
+    <tr><td>Medical student</td><td>Educational: what to look for, anatomy, classic signs, learning points</td></tr>
+    <tr><td>Researcher</td><td>Technical: features, confidence limits, potential biases, dataset considerations</td></tr>
+  </table>
+</section>
+
+<!-- ======================================================= 2 ACCOUNTS -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Chapter 2</div><h1>Opening the door — accounts &amp; security</h1><div class="lede">Easy to enter for the right person, hard for anyone else.</div></div>
+
+  <h2>2.1 The login page</h2>
+  <p>The first thing every visitor sees is a split screen. On the left, the showcase panel introduces LumenDx with its four promises — AI scan analysis, progression tracking, professional reports and privacy by design. On the right sits the login card: e-mail, password with a show/hide eye button, a <i>Forgot password?</i> link and a link to create an account. Login deliberately needs <b>no OTP</b> — only the password.</p>
+  <figure><img src="../assets/screenshots/auth_01_login.png"><figcaption>Figure 2.1 — Login page</figcaption></figure>
+
+  <h3>What happens when you press "Log in"</h3>
+  <ol>
+    <li>The browser sends <code>POST /api/auth/login</code> with e-mail and password.</li>
+    <li>The server lower-cases the e-mail, loads the user including the hidden <code>passwordHash</code> and compares with <b>bcrypt</b>.</li>
+    <li>Wrong e-mail or password → <code>401 "Incorrect email or password"</code> (the same message for both, so attackers cannot learn which e-mails exist).</li>
+    <li>Correct password but e-mail never verified → <code>403</code> with <code>details.code = EMAIL_NOT_VERIFIED</code>. The web app then requests a fresh code automatically and opens the verification screen.</li>
+    <li>Success → <code>lastLoginAt</code> is updated and a signed <b>JWT</b> (HS256, valid 7 days by default) is returned with the user profile. The token is stored in the browser and sent as <code>Authorization: Bearer …</code> on every request.</li>
+  </ol>
+
+  <h2>2.2 Creating an account with e-mail OTP</h2>
+  <p>The sign-up page first asks <i>who you are</i>: five role cards. The form adapts — patients see only name, e-mail, phone and password; other roles get an institution field; doctors and radiologists also get specialisation and medical-licence number. The password field shows a live strength meter.</p>
+  <figure><img src="../assets/screenshots/auth_04_signup_filled.png"><figcaption>Figure 2.2 — Sign-up with role selection and adaptive fields</figcaption></figure>
+
+  <div class="fig-row">
+    <figure><img src="../assets/screenshots/auth_05_otp_screen.png"><figcaption>Figure 2.3 — Verification screen</figcaption></figure>
+    <figure><img src="../assets/screenshots/auth_06_otp_filled.png"><figcaption>Figure 2.4 — Six-digit code entered</figcaption></figure>
+  </div>
+
+  <h3>The OTP algorithm, step by step</h3>
+  <ol>
+    <li><b>Validation.</b> E-mail must match a standard pattern; password must be ≥ 8 characters and contain letters and digits; role must be one of the five.</li>
+    <li><b>Account record.</b> If a <i>verified</i> account already exists → <code>409</code>. If an <i>unverified</i> one exists (the person never finished), it is overwritten — so a typo in the first attempt never locks anyone out. The password is hashed with <b>bcrypt, cost factor 12</b>.</li>
+    <li><b>Code generation.</b> <code>crypto.randomInt(0, 1 000 000)</code>, zero-padded to six digits — a cryptographically secure random number.</li>
+    <li><b>Storage — never the code itself.</b> Only <code>HMAC-SHA256(secret, "email:purpose:code")</code> is stored, with <code>expiresAt = now + 10 minutes</code>. A MongoDB <b>TTL index</b> deletes expired codes automatically.</li>
+    <li><b>Cool-down.</b> A new code can be requested only 45 seconds after the previous one (<code>429 "Please wait 32s…"</code>).</li>
+    <li><b>Delivery.</b> A branded HTML e-mail is sent through Brevo's API with up to 3 attempts. In development without Brevo keys, the e-mail is printed to the server console instead.</li>
+    <li><b>Verification.</b> The submitted code is hashed the same way and compared with <code>crypto.timingSafeEqual</code> (immune to timing attacks). Each wrong attempt increments a counter; after <b>5</b> wrong attempts the code is destroyed.</li>
+    <li><b>Activation.</b> The user is marked verified, logged in immediately and — if the role is <i>patient</i> — linked to their medical record (see below).</li>
+  </ol>
+  <div class="callout tip"><strong>Patient record linking</strong>When a patient verifies their e-mail, LumenDx looks for an existing patient record with the same e-mail that is not yet linked to an account. If a doctor registered them earlier, the account is attached to that record and the patient immediately sees their scans. Otherwise a new record (with a new patient ID) is created for them.</div>
+  <p>The OTP input itself is a six-box component: typing moves focus forward, Backspace moves back, arrow keys navigate, and pasting a six-digit code from the e-mail fills all boxes at once. The "Resend code" button shows a 45-second countdown.</p>
+
+  <h2>2.3 Forgot password</h2>
+  <div class="fig-row">
+    <figure><img src="../assets/screenshots/auth_08_forgot_email.png"><figcaption>Figure 2.5 — Request a reset code</figcaption></figure>
+    <figure><img src="../assets/screenshots/auth_09_forgot_reset.png"><figcaption>Figure 2.6 — Enter code and new password</figcaption></figure>
+  </div>
+  <p>The same OTP machinery runs with purpose <code>reset</code>. One subtle but important detail: <code>/forgot-password</code> always answers <i>"If an account exists for this email, a reset code has been sent"</i>, whether or not the e-mail is registered. This prevents <b>account enumeration</b>. The new password must pass the same strength rule and is re-hashed with bcrypt.</p>
+
+  <h2>2.4 Sessions in the browser</h2>
+  <ul>
+    <li>On page load, <code>AuthContext</code> restores the session by calling <code>GET /api/auth/me</code> with the stored token.</li>
+    <li>If any request ever returns <code>401</code>, the HTTP client fires a <code>lumendx:unauthorized</code> browser event and the user is logged out cleanly.</li>
+    <li>Route guards: <code>GuestOnly</code> keeps logged-in users away from login/sign-up; <code>RequireAuth</code> protects the app and, with a role list, protects <i>Patients</i> (not for patients) and <i>Upload</i> (doctors and radiologists only).</li>
+  </ul>
+
+  <h2>2.5 Rate limits and HTTP hardening</h2>
+  <table>
+    <tr><th>Scope</th><th>Limit per IP</th></tr>
+    <tr><td>Whole API</td><td>1 000 requests / 15 min</td></tr>
+    <tr><td>Login, verify e-mail, reset password</td><td>40 / 15 min</td></tr>
+    <tr><td>Register, resend OTP, forgot password</td><td>10 / 15 min</td></tr>
+    <tr><td>AI analysis and chatbot</td><td>20 / minute</td></tr>
+  </table>
+  <p>Every response carries <b>Helmet</b> security headers; <b>CORS</b> only allows the configured frontend URLs (plus Vercel preview domains); JSON bodies are limited to 1 MB; responses are gzip-compressed.</p>
+</section>
+
+<!-- ======================================================= 3 TOUR -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Chapter 3</div><h1>A tour of every page</h1><div class="lede">Follow Dr. Ananya Rao through her morning.</div></div>
+
+  <h2>3.1 The application shell</h2>
+  <p>After login every page shares the same frame: a fixed <b>sidebar</b> on the left with the logo, the navigation for the user's role, a privacy reminder ("Role-based secure access", or "You are viewing de-identified data" for students and researchers) and <i>Log out</i>; a translucent <b>top bar</b> with the user's initials, name and role badge (click it to open the profile); and the floating <b>Ask Lumi</b> button in the bottom-right corner. On phones the sidebar collapses behind a menu button.</p>
+  <table>
+    <tr><th>Role</th><th>Sidebar items</th></tr>
+    <tr><td>Doctor / Radiologist</td><td>Dashboard · Patients · Upload Scan · Scan Library · AI Models · My Profile</td></tr>
+    <tr><td>Patient</td><td>Dashboard · My Health Record · My Scans · AI Models · My Profile</td></tr>
+    <tr><td>Student / Researcher</td><td>Dashboard · Case Records · Scan Library · AI Models · My Profile</td></tr>
+  </table>
+
+  <h2>3.2 Dashboard</h2>
+  <figure class="tall"><img src="../assets/screenshots/doc_01_dashboard.png"><figcaption>Figure 3.1 — Doctor dashboard</figcaption></figure>
+  <p>A gradient <b>hero card</b> greets the user by time of day ("Good morning, Dr. Ananya Rao…") with a sentence describing what this role can do and quick actions (<i>Upload scan</i>, <i>Open scan library</i>, and <i>What can I do here?</i>, which opens Lumi with that question). Four <b>statistic cards</b> follow — patients, scans, analyses and abnormal findings — computed by <code>GET /api/dashboard</code> and scoped to the user (a patient's numbers count only their own data). Below are the <b>six most recent scans</b> with result badges (<i>Normal</i>, <i>Abnormal · score</i>, <i>Preliminary</i>, <i>Not analysed</i>) and a <b>scans-by-modality</b> bar chart.</p>
+
+  <h2>3.3 Patients</h2>
+  <figure><img src="../assets/screenshots/doc_02_patients.png"><figcaption>Figure 3.2 — Patient list with search and scan counts</figcaption></figure>
+  <p>The list shows patient ID (monospace pill), name, age/gender, blood group, number of scans and registration date, with live search (debounced 250 ms) over ID, name and e-mail, and pagination of 15 rows. Clicking a row opens the patient.</p>
+  <figure><img src="../assets/screenshots/doc_03_new_patient_modal.png"><figcaption>Figure 3.3 — Registering a new patient</figcaption></figure>
+  <p><b>New patient</b> opens a dialog: full name (required), date of birth (cannot be in the future), gender, blood group, phone, e-mail, address, medical history and allergies. The server assigns the next sequential ID — <code>LDX-000001</code>, <code>LDX-000002</code>, … — using an atomic counter document, so two simultaneous registrations can never receive the same number. If the e-mail already belongs to another patient, the server answers <code>409</code> and quotes that patient's ID to prevent duplicates.</p>
+
+  <h3>Patient detail &amp; severity trend</h3>
+  <figure class="tall"><img src="../assets/screenshots/doc_05_patient_detail_trend.png"><figcaption>Figure 3.4 — Patient detail with severity trend chart</figcaption></figure>
+  <p>The left card lists demographics, contact and history. The <b>Severity trend</b> chart (hand-built SVG) plots the overall severity score (0–100) of every analysed study over time, one coloured line per modality; hovering a point shows date, modality, score and primary finding, and clicking it opens that scan. Below, all scans appear as thumbnail cards filterable by modality. Clinicians see <i>Edit</i> and <i>Upload scan</i> (which pre-selects this patient in the upload page).</p>
+
+  <h2>3.4 Uploading a scan — a guided, locked sequence</h2>
+  <p>The upload page is designed so a scan can never be attached to the wrong person by accident. It has three cards; each is greyed out and unclickable until the previous step is complete.</p>
+  <div class="fig-row">
+    <figure><img src="../assets/screenshots/doc_07_upload_search_result.png"><figcaption>Figure 3.5 — Step 1: find the patient by ID or name</figcaption></figure>
+    <figure><img src="../assets/screenshots/doc_08_upload_patient_details.png"><figcaption>Figure 3.6 — Patient details and the verification tick</figcaption></figure>
+  </div>
+  <ol>
+    <li><b>Choose patient.</b> Search by ID (<code>LDX-000006</code>) or name; results show ID, age and gender. A <i>New patient</i> button registers someone on the spot.</li>
+    <li><b>Verify.</b> The full patient card is displayed and the clinician must tick <b>"I have verified the patient details"</b>. The server independently rejects uploads without <code>patientDetailsVerified=true</code> and stores the verification timestamp.</li>
+    <li><b>Select image type.</b> X-Ray, CT Scan, MRI Scan or Ultrasound (four colour-coded tiles), plus body part, study date (not in the future) and optional clinical notes. The body part matters: it decides which specialist model is applied.</li>
+    <li><b>Upload image.</b> Drag-and-drop or click; JPEG, PNG, WEBP, BMP or TIFF up to 15 MB, previewed before sending.</li>
+  </ol>
+  <figure class="tall"><img src="../assets/screenshots/doc_09_upload_ready.png"><figcaption>Figure 3.7 — All three steps complete, ready to upload</figcaption></figure>
+
+  <h2>3.5 Scan library</h2>
+  <figure><img src="../assets/screenshots/doc_26_scan_library.png"><figcaption>Figure 3.8 — Scan library</figcaption></figure>
+  <p>A responsive grid of scan cards (24 per page) with thumbnail, modality badge, body region, result badge, patient and study date, filterable by modality. Thumbnails are fetched as authenticated blobs (an ordinary <code>&lt;img&gt;</code> cannot send the JWT), turned into temporary object URLs and released when the card disappears.</p>
+
+  <h2>3.6 The analysis page — the heart of LumenDx</h2>
+  <div class="fig-row">
+    <figure><img src="../assets/screenshots/doc_10_ready_for_analysis.png"><figcaption>Figure 3.9 — Ready for analysis with quality summary</figcaption></figure>
+    <figure><img src="../assets/screenshots/doc_11_analysing.png"><figcaption>Figure 3.10 — Pipeline progress animation</figcaption></figure>
+  </div>
+  <p>The page header shows modality, body part, patient (linked), study date and uploader, with <b>Image</b>, <b>Heat map</b>, <b>Download report</b> and — for the uploader — <b>Delete</b>. The left column is the <b>viewer</b>; the right column holds the results. Before analysis, a card explains what will happen and shows the image-quality check. During analysis a scanning animation lists the pipeline steps: quality → AI model → heat map → comparison with previous studies → similar cases.</p>
+  <figure><img src="../assets/screenshots/doc_12_analysis_result.png"><figcaption>Figure 3.11 — Analysis result: heat map, verdict, severity gauge and findings</figcaption></figure>
+  <h3>Anatomy of the result</h3>
+  <table>
+    <tr><th style="width:27%">Element</th><th>Content</th></tr>
+    <tr><td>Status banner</td><td>Yellow if the result is CNN-only or offline screening, with a hint to <i>Re-analyse</i>; red if the image does not look radiological.</td></tr>
+    <tr><td>Verdict card</td><td>Green "No significant abnormality detected" or red primary finding; body region; time; engine; circular <b>severity gauge</b> (conic gradient filled to the score).</td></tr>
+    <tr><td>Detected abnormalities</td><td>Numbered cards: name, severity pill (green none · amber mild · orange moderate · red severe), <b>source tag</b> (CNN + Vision AI, Specialist CNN, Vision AI, Offline screening), confidence bar, location, description. Clicking a card draws a pulsing amber box around that region on the image.</td></tr>
+    <tr><td>Specialist deep-learning model</td><td>Model name, architecture, test accuracy and AUC, probability bar for every class, and the consensus chip (agree / partial / disagree / sole engine).</td></tr>
+    <tr><td>Impression</td><td>Radiology-style summary.</td></tr>
+    <tr><td>Explanation for &lt;role&gt;</td><td>Tailored text; clinicians get a five-way switch.</td></tr>
+    <tr><td>Differential diagnosis · Recommendations</td><td>Two side-by-side lists.</td></tr>
+    <tr><td>Disease progression</td><td>See Chapter 7.</td></tr>
+    <tr><td>Similar case insight</td><td>Anonymous count and message.</td></tr>
+    <tr><td>Key terms explained</td><td>Glossary of terms used in this result.</td></tr>
+    <tr><td>Viewer meta</td><td>Resolution, file size, blur %, quality status, clinical notes; heat-map colour legend.</td></tr>
+  </table>
+  <div class="fig-row">
+    <figure><img src="../assets/screenshots/doc_17_mri_finding_highlight.png"><figcaption>Figure 3.12 — Selected finding outlined on the original</figcaption></figure>
+    <figure><img src="../assets/screenshots/doc_18_mri_compare.png"><figcaption>Figure 3.13 — Compare view: original and heat map</figcaption></figure>
+  </div>
+  <figure class="tall"><img src="../assets/screenshots/doc_13_analysis_full.png"><figcaption>Figure 3.14 — Full analysis page from top to bottom</figcaption></figure>
+
+  <h2>3.7 When the image is not good enough</h2>
+  <figure><img src="../assets/screenshots/doc_14_quality_gate_failed.png"><figcaption>Figure 3.15 — Quality gate: "98 % blurry" with Analyse anyway</figcaption></figure>
+  <p>If the stored quality check failed, pressing <i>Analyse</i> does not start the AI. The server answers <code>422 QUALITY_CHECK_FAILED</code> and the page shows exactly how blurry the image is, four meters (blur, sharpness, brightness, contrast) with red bars where a threshold is broken, the list of issues, and two buttons: <b>Cancel</b> or <b>Analyse anyway</b>. Choosing the latter re-sends the request with <code>force: true</code>; the analysis is stored with <code>qualityOverridden = true</code> and the report states "Below threshold (override) — interpret with caution".</p>
+  <figure><img src="../assets/screenshots/doc_15_analysed_anyway.png"><figcaption>Figure 3.16 — Result after "Analyse anyway"</figcaption></figure>
+
+  <h2>3.8 Every modality</h2>
+  <div class="fig-row">
+    <figure><img src="../assets/screenshots/doc_21_kidney_ct.png"><figcaption>Figure 3.17 — Kidney CT: renal calculus</figcaption></figure>
+    <figure><img src="../assets/screenshots/doc_22_breast_us.png"><figcaption>Figure 3.18 — Breast ultrasound: benign lesion</figcaption></figure>
+  </div>
+  <figure><img src="../assets/screenshots/doc_16_mri_heatmap.png"><figcaption>Figure 3.19 — Brain MRI: glioma with Grad-CAM heat map</figcaption></figure>
+
+  <h2>3.9 AI models page and profile</h2>
+  <figure class="tall"><img src="../assets/screenshots/doc_27_ai_models.png"><figcaption>Figure 3.20 — AI models catalogue</figcaption></figure>
+  <p>The AI models page explains the three-engine design and lists each installed specialist model with modality, accuracy, AUC, classes, dataset and the anatomy keywords that activate it — loaded live from <code>GET /api/models</code>, so retraining a model updates the page automatically.</p>
+  <figure><img src="../assets/screenshots/doc_28_profile.png"><figcaption>Figure 3.21 — Profile: personal details and password change</figcaption></figure>
+
+  <h2>3.10 On a phone</h2>
+  <div class="fig-row">
+    <figure class="phone"><img src="../assets/screenshots/mobile_01_login.png"><figcaption>Figure 3.22 — Mobile login</figcaption></figure>
+    <figure class="phone"><img src="../assets/screenshots/mobile_02_dashboard.png"><figcaption>Figure 3.23 — Mobile dashboard</figcaption></figure>
+  </div>
+  <p>Below 960 px the showcase panel disappears, the sidebar becomes a slide-in drawer, grids collapse to one column, the analysis viewer stacks above the results and Lumi's chat window fills the screen.</p>
+</section>
+
+<!-- ======================================================= 4 JOURNEY -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Chapter 4</div><h1>The journey of an image</h1><div class="lede">From a file on a desktop to a validated, measured, safely stored study.</div></div>
+
+  <div class="flow">
+    <div class="box">Browser<br>multipart form</div><div class="arrow">→</div>
+    <div class="box">JWT + role check</div><div class="arrow">→</div>
+    <div class="box">Multer<br>15 MB · MIME list</div><div class="arrow">→</div>
+    <div class="box teal">2-D check</div><div class="arrow">→</div>
+    <div class="box teal">Quality metrics</div><div class="arrow">→</div>
+    <div class="box dark">GridFS + MedicalImage</div>
+  </div>
+
+  <h2>4.1 Validation</h2>
+  <ul>
+    <li><b>Authentication &amp; role:</b> valid JWT and role doctor or radiologist.</li>
+    <li><b>File:</b> held in memory by Multer, maximum 15 MB, one file, MIME type in {JPEG, PNG, WEBP, BMP, TIFF}.</li>
+    <li><b>Form:</b> patient must exist; <code>patientDetailsVerified</code> must be <code>"true"</code>; modality ∈ {xray, ct, mri, ultrasound}.</li>
+    <li><b>2-D only:</b> the image is decoded with <i>sharp</i> (libvips). If metadata reports more than one page/frame (multi-frame TIFF, animated image, volume stack) the upload is rejected with "Multi-frame / 3-D image stacks are not supported". Images smaller than 64 × 64 px are rejected.</li>
+  </ul>
+
+  <h2>4.2 The image-quality algorithm</h2>
+  <p>Blur is measured with the <b>variance of the Laplacian</b>, a classic focus measure: sharp images contain strong edges, so their second derivative varies a lot; blurred images do not.</p>
+  <ol>
+    <li>Auto-rotate by EXIF, convert to 8-bit grayscale, resize so the longest side ≤ 512 px.</li>
+    <li>For every interior pixel compute the 4-neighbour Laplacian:
+      <div class="formula">L(x,y) = 4·I(x,y) − I(x−1,y) − I(x+1,y) − I(x,y−1) − I(x,y+1)</div></li>
+    <li><b>Foreground mask.</b> Pixels that, together with their horizontal neighbours, are darker than 18 (background air around an MRI/CT slice or the black ultrasound frame) are ignored. Without this, large black borders made perfectly sharp MRIs look "59 % blurry" — a defect found and fixed by the automated tests.</li>
+    <li>Variance of L over the foreground: <span class="formula" style="display:inline-block;padding:2pt 8pt;margin:0">V = E[L²] − (E[L])²</span></li>
+    <li>Normalise with a modality-specific reference (the variance at which an image of that modality counts as fully sharp):
+      <table>
+        <tr><th>Modality</th><th>Reference V</th><th>Reason</th></tr>
+        <tr><td>X-ray</td><td>110</td><td>Fine bone and lung texture</td></tr>
+        <tr><td>CT</td><td>95</td><td>Smooth soft tissue, crisp edges</td></tr>
+        <tr><td>MRI</td><td>70</td><td>Intrinsically smoother contrast</td></tr>
+        <tr><td>Ultrasound</td><td>140</td><td>Natural speckle raises V</td></tr>
+      </table>
+      <div class="formula">Sharpness = min(100, V / reference × 100) &nbsp;&nbsp;·&nbsp;&nbsp; Blur % = 100 − Sharpness</div></li>
+    <li>Brightness = mean / 255 × 100; Contrast = min(100, σ / 80 × 100), where σ is the pixel standard deviation.</li>
+  </ol>
+  <div class="kv">
+    <div>Fails when</div><div>Blur &gt; 55 % · mean &lt; 12 (too dark) · mean &gt; 243 (over-exposed) · σ &lt; 10 (no contrast)</div>
+    <div>Result stored</div><div><code>{ blurPercent, sharpnessScore, brightness, contrast, passed, issues[] }</code> on the image</div>
+    <div>Validation on real data</div><div>11 real scans across all four modalities scored 0–11 % blur (pass); every blurred copy scored 73–98 % (fail)</div>
+  </div>
+
+  <h2>4.3 Storage</h2>
+  <p>Hosting platforms on free plans wipe their disks on restart, so files never touch the server's disk. The original file is streamed into <b>MongoDB GridFS</b> (bucket <code>medicalFiles</code>, metadata <code>kind = scan</code>), and a <code>MedicalImage</code> document records patient, modality, body part, notes, study date, file id, original name, MIME type, size, width, height, uploader, verification flag and time, and the quality result. Files are streamed back with correct content type, length, a private one-hour cache header and a safe download name such as <code>LDX-000002_mri_2026-10-02.jpg</code>. Deleting an image (uploader only) also deletes its analyses and heat maps.</p>
+</section>
+
+<!-- ======================================================= 5 PIPELINE -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Chapter 5</div><h1>The thinking machine — the analysis pipeline</h1><div class="lede">Two kinds of intelligence, checking each other.</div></div>
+
+  <div class="layers">
+    <div class="l1"><b>Engine 1 · Specialist CNNs</b> — four ONNX deep-learning models running inside the API. Fast (&lt; 1 s), free, unlimited, calibrated, produce true Grad-CAM maps. Narrow: one anatomy, fixed list of conditions.</div>
+    <div class="l2"><b>Engine 2 · Mistral vision language model</b> — reads any anatomy, writes the narrative, differential, recommendations, five audience explanations and glossary. Broad but can be confidently wrong; rate-limited on the free plan.</div>
+    <div class="l3"><b>Fusion</b> — CNN output is given to the LLM as evidence; results are merged into consensus findings with an agreement flag.</div>
+    <div class="l4"><b>Fall-back A · CNN only</b> — when the LLM is unavailable and the anatomy is explicitly confirmed.</div>
+    <div class="l5"><b>Fall-back B · Offline screening</b> — when nothing else can run: flags an atypical region for expert review, never diagnoses.</div>
+  </div>
+
+  <h2>5.1 Entry rules</h2>
+  <ul>
+    <li><code>POST /api/analyses/image/:id</code> with optional <code>force</code> and <code>reanalyse</code>.</li>
+    <li>If an analysis exists it is returned (<code>cached: true</code>) unless re-analysis is allowed: clinicians always; other roles only when the stored result is not a full AI result.</li>
+    <li>If quality failed and <code>force</code> is not set → <code>422</code> with the quality object.</li>
+    <li>An in-memory <b>in-flight map</b> makes concurrent clicks share a single pipeline run.</li>
+  </ul>
+
+  <h2>5.2 Choosing a specialist model</h2>
+  <p>Each model ships with a JSON file listing its modality and <b>anatomy keywords</b> (chest model: chest, thorax, thoracic, lung, pulmonary, cxr, cardiac, rib, heart; brain: brain, head, cranial, cerebr, skull, neuro, intracranial; breast: breast, mammary, axilla; kidney: kidney, renal, abdomen, abdominal, kub, urinary, nephro). The body part and clinical notes are searched for these words:</p>
+  <table>
+    <tr><th>Applicability</th><th>Condition</th><th>Effect</th></tr>
+    <tr><td>matched</td><td>a keyword appears</td><td>CNN runs and is trusted</td></tr>
+    <tr><td>unknown</td><td>no body part or notes given</td><td>CNN runs; result kept only if the LLM confirms the anatomy</td></tr>
+    <tr><td>mismatch</td><td>text present but no keyword (e.g. "Left knee")</td><td>CNN skipped</td></tr>
+  </table>
+
+  <h2>5.3 Pre-processing and inference</h2>
+  <table>
+    <tr><th>Model</th><th>Pre-processing (identical to training)</th></tr>
+    <tr><td>Chest X-ray (TorchXRayVision)</td><td>grayscale → <b>centre-crop to square</b> → 224 × 224 → scale to [−1024, 1024]; one channel. The crop rectangle (<i>extent</i>) is remembered to map heat maps back to the full image.</td></tr>
+    <tr><td>Brain MRI · Breast US · Kidney CT</td><td>grayscale → resize to 192 × 192 → replicate to 3 channels → ImageNet normalisation (mean 0.485/0.456/0.406, std 0.229/0.224/0.225).</td></tr>
+  </table>
+  <p>ONNX Runtime executes the graph with 2 intra-op threads and the memory arena disabled. Sessions load on first use and at most two stay resident (least-recently-used eviction), keeping RAM around 160 MB on a 512 MB server. Each model returns <b>probabilities</b> and <b>class activation maps</b>.</p>
+  <h3>From probabilities to findings</h3>
+  <ul>
+    <li><b>Multi-label (chest):</b> outputs are already calibrated so 0.5 = the model's operating point; LumenDx reports pathologies ≥ <b>0.60</b> to avoid borderline calls.</li>
+    <li><b>Single-label (others, softmax):</b> if the top class is a "normal" class → no findings; otherwise every non-normal class ≥ <b>0.35</b> is reported (so genuinely uncertain cases show both candidates).</li>
+    <li>At most 4 findings; for each, the CAM gives a bounding box (cells ≥ 60 % of the peak) and a location phrase. For chest X-rays the radiological convention applies — the image's left is the patient's right: centre x &lt; 0.42 → "Right", &gt; 0.58 → "Left", else "Central / bilateral"; centre y &lt; 0.36 → upper, &gt; 0.64 → lower, else mid zone.</li>
+    <li>CNN severity score: <span class="formula" style="display:inline-block;padding:2pt 8pt;margin:0">max over findings of W(severity) × min(1, confidence + 0.15)</span> with W = 0 / 35 / 60 / 85 for none / mild / moderate / severe.</li>
+  </ul>
+
+  <h2>5.4 Asking Mistral</h2>
+  <p>The image is auto-rotated, resized to ≤ 1024 px and encoded as JPEG (quality 88) in a data URL. The prompt identifies the modality, body part, clinical notes, measured blur and contrast, and — when a CNN ran — a paragraph such as <i>"A validated specialist deep-learning model, LumenDx Brain Tumour MRI Classifier (test accuracy 99 %), already analysed this image. Its outputs: Glioma 98.6 %, … Treat this as strong but not infallible evidence: confirm or refute it visually…"</i>. Mistral is asked for a strict JSON object (JSON mode, temperature 0.1, max 3 500 tokens) containing: isMedicalImage, detectedModality, bodyRegion, isNormal, findings (name, confidence, severity, location, description, normalised bounding box), overallSeverityScore, impression, differentialDiagnosis, recommendations, imageQualityNotes, five audience explanations and keyTerms.</p>
+  <p>The reply is defensively <b>normalised</b>: JSON is extracted even if wrapped in markdown; at most 8 findings; confidences clamped 0–100; severities restricted to the four allowed values; boxes clamped inside the image; text lengths capped.</p>
+
+  <h3>The never-stop Mistral client</h3>
+  <table>
+    <tr><th>Mechanism</th><th>Behaviour</th></tr>
+    <tr><td>Request queue</td><td>All Mistral calls pass through one promise queue that enforces ≥ 1 100 ms between requests (free tier ≈ 1 request/second).</td></tr>
+    <tr><td>Key rotation</td><td>Several comma-separated keys are used round-robin. HTTP 429 puts a key on cool-down for max(Retry-After, 5 s); 401/403 for 10 minutes.</td></tr>
+    <tr><td>Model fall-back</td><td>Vision models tried in order: pixtral-large-latest → mistral-small-latest → pixtral-12b-latest (configurable). 400/404/422 skip straight to the next model.</td></tr>
+    <tr><td>Back-off</td><td>Up to 3 rounds over all models, sleeping 1.5 s × 2<sup>round</sup> between rounds.</td></tr>
+    <tr><td>Timeout</td><td>90 s per request (AbortSignal).</td></tr>
+  </table>
+
+  <h2>5.5 Fusion</h2>
+  <ol>
+    <li><b>Validity:</b> the CNN result is used only if Mistral says the image is medical <i>and</i> the anatomy was matched or Mistral's detected body region contains one of the model's keywords. (A test proved that a knee "AP view" is correctly rejected.)</li>
+    <li><b>Matching:</b> each CNN finding is compared with Mistral's findings by shared words (&gt; 3 letters) or medical synonym groups — effusion/pleural; oedema/edema; tumour/tumor/mass/neoplasm/lesion; calculus/stone/nephrolithiasis/urolithiasis; pneumonia/consolidation/infiltrate/opacity; cardiomegaly/cardiac/enlarged; malignant/malignancy/carcinoma/suspicious.</li>
+    <li><b>Consensus finding:</b> <span class="formula" style="display:inline-block;padding:2pt 8pt;margin:0">confidence = 0.6 × CNN + 0.4 × LLM</span>; the CNN's Grad-CAM region replaces the LLM's box; source = "consensus".</li>
+    <li><b>Unmatched</b> findings from either engine are kept with their own source tag.</li>
+    <li><b>Agreement flag:</b> <i>agree</i> (both normal, or every CNN finding confirmed), <i>partial</i>, or <i>disagree</i>.</li>
+    <li><b>Severity:</b> <span class="formula" style="display:inline-block;padding:2pt 8pt;margin:0">max(0.6 × LLM + 0.4 × CNN, 0.8 × CNN if abnormal)</span></li>
+  </ol>
+
+  <h2>5.6 Fall-backs</h2>
+  <p><b>CNN-only</b> (Mistral failed, anatomy <i>matched</i>): findings, severity and heat map come from the CNN; impression, differential (classes ≥ 10 %), recommendations, five template explanations and glossary are generated from the model metadata; <code>engineMode = "specialist"</code>.</p>
+  <p><b>Offline screening</b> (nothing else possible): the image is reduced to 256 px and divided into an 8 × 8 grid; for every interior cell the mean intensity is compared with the distribution of all cell means (z-score). The most atypical cell becomes a "Region of interest requiring expert review" with</p>
+  <div class="formula">anomaly = min(1, z / 3) &nbsp;·&nbsp; confidence = 25 + 25 × anomaly % &nbsp;·&nbsp; severity score = 40 × anomaly</div>
+  <p>The impression clearly states that this is a preliminary screening and recommends re-analysis; <code>engineMode = "offline"</code>.</p>
+</section>
+
+<!-- ======================================================= 6 HEATMAP -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Chapter 6</div><h1>Making the invisible visible — Grad-CAM</h1><div class="lede">Where exactly did the AI look?</div></div>
+
+  <h2>6.1 Why our CAM is exactly Grad-CAM</h2>
+  <p>All four networks end with global average pooling (GAP) over the last convolutional feature maps F<sub>k</sub> followed by one linear layer with weights w<sub>ck</sub>. Grad-CAM weights each feature map by the average gradient of the class score; for a GAP + linear head that gradient is the constant w<sub>ck</sub>/(H·W), so Grad-CAM reduces exactly to the class activation map:</p>
+  <div class="formula">CAM<sub>c</sub>(x, y) = ReLU( Σ<sub>k</sub> w<sub>ck</sub> · F<sub>k</sub>(x, y) )</div>
+  <p>This sum is computed <b>inside the exported ONNX graph</b> (an <code>einsum</code> of the classifier weights with the feature maps), so the Node.js server receives ready-made maps — 7 × 7 for the chest model, 6 × 6 for the 192-px models — without PyTorch or gradient computation.</p>
+
+  <h2>6.2 Rendering</h2>
+  <ol>
+    <li>Each positive finding's map is normalised to its peak, mapped into the full image through the crop extent, and up-sampled bilinearly to the output size (768 px).</li>
+    <li>Values are <b>squared</b> (sharpens the focus) and weighted by <span class="mono">0.45 + 0.55 × confidence</span>; several findings combine by maximum.</li>
+    <li>A Gaussian blur (σ = max(4, width/28)) removes the blocky look of the coarse grid.</li>
+    <li>Findings reported only by Mistral have no CAM; they are drawn as Gaussians centred in their box (σ ≈ box size / 2.2) modulated by local image structure: <span class="mono">saliency = |I − blur₁₂(I)| + 0.25·I</span>, normalised.</li>
+    <li>For a normal study, a faint saliency map (× 0.18) is shown so the image is still visibly "inspected".</li>
+    <li>Colour: jet map with r = clamp(1.5 − |4v − 3|), g = clamp(1.5 − |4v − 2|), b = clamp(1.5 − |4v − 1|); blended over the grayscale scan with α = min(0.62, 0.75 × heat).</li>
+    <li>Each finding's box is outlined with a white dashed line.</li>
+  </ol>
+  <div class="fig-row">
+    <figure><img src="../assets/screenshots/doc_16_mri_heatmap.png"><figcaption>Figure 6.1 — Glioma: heat peaks on the enhancing tumour</figcaption></figure>
+    <figure><img src="../assets/screenshots/doc_12_analysis_result.png"><figcaption>Figure 6.2 — Chest X-ray: heat inside both lung fields</figcaption></figure>
+  </div>
+  <p>The PNG is saved in GridFS and offered for viewing, side-by-side comparison and download, and embedded in the PDF report.</p>
+</section>
+
+<!-- ======================================================= 7 MEMORY -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Chapter 7</div><h1>Memory — progression &amp; similar cases</h1><div class="lede">A single image tells you where a patient is. Two tell you where they are going.</div></div>
+
+  <h2>7.1 Disease progression</h2>
+  <figure><img src="../assets/screenshots/doc_20_progression.png"><figcaption>Figure 7.1 — Progression panel on a follow-up chest X-ray</figcaption></figure>
+  <p>After each analysis LumenDx finds the patient's most recent <b>earlier</b> analysis of the <b>same modality</b> on a <b>different image</b> (an index on patient + modality + date keeps this instant). If none exists, the study is the <b>baseline</b>. Otherwise:</p>
+  <div class="formula">Δ = S<sub>current</sub> − S<sub>previous</sub> &nbsp;&nbsp;·&nbsp;&nbsp; change % = Δ / S<sub>previous</sub> × 100 &nbsp; (S<sub>previous</sub> = 0 → 0 % or 100 %)</div>
+  <table>
+    <tr><th>Direction</th><th>Rule (checked in order)</th><th>Progression</th></tr>
+    <tr><td>Resolved</td><td>previous abnormal, current normal and S ≤ 5</td><td>Positive</td></tr>
+    <tr><td>New abnormality</td><td>previous normal, current abnormal, Δ &gt; 0</td><td>Negative</td></tr>
+    <tr><td>Worsening</td><td>Δ ≥ +5 points</td><td>Negative</td></tr>
+    <tr><td>Improving</td><td>Δ ≤ −5 points</td><td>Positive</td></tr>
+    <tr><td>Stable</td><td>|Δ| &lt; 5</td><td>Neutral</td></tr>
+  </table>
+  <p>Findings are compared by normalised name to list <b>new findings</b>, <b>no-longer-identified findings</b>, and severity changes ("Pneumonia has worsened from mild to moderate"). The panel shows the change %, previous and current score bars with dates, a coloured summary and the detail list; the patient page's trend chart visualises all studies.</p>
+
+  <h2>7.2 Similar-case insight without disclosure</h2>
+  <p>For every abnormal AI or CNN analysis, LumenDx searches up to 500 abnormal analyses of <b>other</b> patients with the same modality.</p>
+  <ul>
+    <li><b>Text similarity J</b> — Jaccard overlap of meaningful words in finding names (words &gt; 2 letters; stop-words such as "left", "mild", "possible" removed).</li>
+    <li><b>Visual similarity C</b> — cosine similarity of a 96-number image descriptor: a 32-bin intensity histogram (× 4) plus an 8 × 8 normalised thumbnail. The descriptor is stored with each analysis (never returned by the API) and contains no identity.</li>
+  </ul>
+  <div class="formula">similarity = 0.65 × J + 0.35 × C &nbsp;&nbsp; — a match requires J ≥ 0.34 and similarity ≥ 0.55</div>
+  <p>Matches are grouped per patient (best match each). The only things returned are the <b>number of matching patients</b>, the most common matched finding and the average similarity, e.g. <i>"This abnormality (Glioma) is similar to findings previously identified in 3 other anonymised patient cases (average similarity 71 %). There is a possibility that this patient has the same condition; clinical correlation is advised. No identity or data of other patients is disclosed."</i> An automated test verifies that no name or ID of another patient can appear in this message.</p>
+</section>
+
+<!-- ======================================================= 8 REPORT -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Chapter 8</div><h1>The report</h1><div class="lede">Everything above, on paper, ready for a signature.</div></div>
+  <div class="fig-row">
+    <figure><img src="../assets/screenshots/report_page_1.png"><figcaption>Figure 8.1 — Page 1</figcaption></figure>
+    <figure><img src="../assets/screenshots/report_page_2.png"><figcaption>Figure 8.2 — Page 2</figcaption></figure>
+  </div>
+  <p>Reports are generated on demand by <code>GET /api/analyses/:id/report</code> with PDFKit — vector text, no headless browser, A4 portrait, 42-pt margins. Each analysis receives a unique, human-readable number <code>LDX-R-YYYYMMDD-NNNNN</code> from an atomic counter.</p>
+  <table>
+    <tr><th style="width:30%">Section</th><th>Content</th></tr>
+    <tr><td>Header (page 1)</td><td>Gradient band, vector logo, "ILLUMINATING EVERY SCAN", "DIAGNOSTIC IMAGING REPORT", report number and generation time. Later pages use a compact header.</td></tr>
+    <tr><td>Patient information</td><td>Name, ID, age/gender, date of birth, blood group, contact — name becomes "Anonymised Patient LDX-…" and DOB/contact "Withheld" for students and researchers.</td></tr>
+    <tr><td>Study details</td><td>Modality, region, study date, uploader, analysis date, engine, resolution, requested by, report audience.</td></tr>
+    <tr><td>Image quality assessment</td><td>Blur, sharpness, status (incl. override), brightness, contrast, diagnostic suitability.</td></tr>
+    <tr><td>Imaging</td><td>Original and Grad-CAM heat map side by side on dark panels, captions, colour legend.</td></tr>
+    <tr><td>AI findings</td><td>Coloured result banner, findings table (number, finding, location, severity pill, confidence bar), finding details.</td></tr>
+    <tr><td>Specialist deep-learning model</td><td>Model, test accuracy, consensus and probability bars.</td></tr>
+    <tr><td>Impression · Differential · Recommendations</td><td>Text and bullet lists.</td></tr>
+    <tr><td>Disease progression</td><td>Previous study, scores, change, trend, positive/negative label, summary box, detail bullets.</td></tr>
+    <tr><td>Similar case insight</td><td>Anonymous message.</td></tr>
+    <tr><td>Explanation for &lt;role&gt;</td><td>Explanation for the person who downloaded the report.</td></tr>
+    <tr><td>Glossary · Authorisation · Disclaimer</td><td>Key terms, signature lines for reporting radiologist and referring physician, AI disclaimer.</td></tr>
+    <tr><td>Footer (every page)</td><td>"LumenDx • Confidential medical document • report number" and "Page x of y".</td></tr>
+  </table>
+  <p>Layout engineering: every block reserves its height before drawing (<code>ensureSpace</code>) and starts a new page with a compact header when needed; section titles reserve room for their first content so they are never stranded at the bottom of a page; long values are truncated with an ellipsis; footers are written after all pages exist (buffered pages) so page counts are correct.</p>
+  <figure class="small"><img src="../assets/screenshots/report_page_3.png"><figcaption>Figure 8.3 — Final page: explanation, glossary, signatures, disclaimer</figcaption></figure>
+</section>
+
+<!-- ======================================================= 9 LUMI -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Chapter 9</div><h1>Lumi — the assistant</h1><div class="lede">A colleague who has read the manual and the report.</div></div>
+  <div class="fig-row">
+    <figure><img src="../assets/screenshots/doc_23_chat_open.png"><figcaption>Figure 9.1 — Lumi with analysis context and suggestions</figcaption></figure>
+    <figure><img src="../assets/screenshots/doc_25_chat_followup.png"><figcaption>Figure 9.2 — Answer from the analysis, then a concept question</figcaption></figure>
+  </div>
+  <h2>How a question is answered</h2>
+  <ol>
+    <li>The chat window sends the question, the last messages and — on an analysis page — the analysis id (the header shows "Discussing: MRI Scan · Glioma").</li>
+    <li>The server loads that analysis <b>only if the user may access it</b>.</li>
+    <li>A system prompt is built: persona "Lumi", the user's role and first name, tone rules per role, a ban on disclosing other patients and on definitive diagnoses, a 250-word guideline, a complete description of LumenDx (roles, workflows, every parameter, the AI engines) and a de-identified summary of the analysis (findings, scores, quality, impression, recommendations, CNN output, progression, similar-case message).</li>
+    <li>The last 10 messages (≤ 2 000 characters each) and the question are sent to the Mistral chat models (mistral-small-latest → open-mistral-nemo, temperature 0.4, ≤ 700 tokens) through the same resilient client.</li>
+    <li><b>Offline mode.</b> If Mistral is unavailable, Lumi still answers: concept questions (confidence, heat map, blur, upload, password, similar cases) come from a built-in knowledge base; questions about "this result" are answered from the stored analysis — findings with severity and confidence, the severity score, the explanation for the user's role, what each finding means, next steps, progression, or model reliability.</li>
+  </ol>
+  <p>The answer is rendered with safe light formatting (bold, bullet lists, paragraphs — no HTML injection). Buttons labelled <b>Ask Lumi</b> beside result sections send ready-made questions, and the dashboard's "What can I do here?" button asks about the user's role.</p>
+</section>
+
+<!-- ======================================================= 10 MODELS -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Chapter 10</div><h1>The models behind the curtain</h1><div class="lede">One borrowed from the research community, three built for LumenDx.</div></div>
+  <table>
+    <tr><th>Model</th><th>Modality</th><th>Classes</th><th>Origin</th><th>Size</th></tr>
+    <tr><td>TorchXRayVision DenseNet-121 (densenet121-res224-all)</td><td>Chest X-ray</td><td>18 thoracic pathologies</td><td>Pre-trained (Cohen et al., MIDL 2022; Apache-2.0) on NIH ChestX-ray14, CheXpert, MIMIC-CXR, PadChest, RSNA, Google, OpenI, Kaggle</td><td>28 MB</td></tr>
+    <tr><td>LumenDx Brain Tumour MRI Classifier</td><td>MRI</td><td>glioma · meningioma · pituitary tumour · no tumour</td><td>Trained on the Brain Tumor MRI Dataset (Nickparvar; 7 023 slices)</td><td>45 MB</td></tr>
+    <tr><td>LumenDx Breast Ultrasound Lesion Classifier</td><td>Ultrasound</td><td>normal · benign · malignant</td><td>Trained on BUSI (Al-Dhabyani et al., 2020; 780 images)</td><td>45 MB</td></tr>
+    <tr><td>LumenDx Kidney CT Classifier</td><td>CT</td><td>normal · cyst · stone · tumour</td><td>Trained on CT-Kidney (Islam et al., 2022; ≈ 3 700 slices)</td><td>45 MB</td></tr>
+  </table>
+  <h2>10.1 Exporting the pre-trained chest model</h2>
+  <p>The TorchXRayVision weights were downloaded and wrapped so the ONNX graph outputs (a) the library's calibrated probabilities — sigmoid followed by its operating-point normalisation, p/(2t) below the threshold t and 1 − (1 − p)/(2(1 − t)) above it — and (b) the 18 class activation maps. The export was verified against the original library: <b>maximum difference 0.0</b>. Node.js inference on the library's own test X-ray matched the official Python pipeline within two percentage points.</p>
+  <h2>10.2 Training the LumenDx models</h2>
+  <table>
+    <tr><th style="width:30%">Setting</th><th>Value</th></tr>
+    <tr><td>Data clean-up</td><td>Byte-identical duplicates removed before splitting (brain 297, kidney 66, breast 1) to prevent train/test leakage</td></tr>
+    <tr><td>Split</td><td>Stratified 80 / 20, seed 42</td></tr>
+    <tr><td>Backbone</td><td>ResNet-18 pre-trained on ImageNet; conv1 → layer2 frozen; layer3, layer4 and a new head (dropout 0.3 + linear) trained</td></tr>
+    <tr><td>Input</td><td>Grayscale replicated to 3 channels, 192 × 192, ImageNet normalisation</td></tr>
+    <tr><td>Augmentation</td><td>Random resized crop 80–100 %, horizontal flip, ±10° rotation, brightness/contrast jitter 0.2</td></tr>
+    <tr><td>Loss / optimiser</td><td>Class-weighted cross-entropy with label smoothing 0.05; AdamW lr 4·10⁻⁴, weight decay 10⁻⁴, one-cycle schedule</td></tr>
+    <tr><td>Epochs</td><td>Brain 5 · breast 12 · kidney 4 (best epoch kept)</td></tr>
+    <tr><td>Hardware</td><td>4-core laptop CPU, no GPU (≈ 6–8 min per brain epoch)</td></tr>
+  </table>
+  <h2>10.3 Results on held-out test images</h2>
+  <table>
+    <tr><th>Model</th><th>Train / test</th><th>Accuracy</th><th>Macro AUC</th><th>Per-class F1</th></tr>
+    <tr><td>Brain MRI</td><td>5 380 / 1 346</td><td><b>98.9 %</b></td><td>0.9996</td><td>glioma 0.992 · meningioma 0.980 · no tumour 0.996 · pituitary 0.987</td></tr>
+    <tr><td>Breast ultrasound</td><td>622 / 157</td><td><b>89.2 %</b></td><td>0.933</td><td>benign 0.909 · malignant 0.868 · normal 0.873</td></tr>
+    <tr><td>Kidney CT</td><td>2 933 / 735</td><td><b>99.5 %</b></td><td>0.9996</td><td>cyst 0.993 · normal 0.998 · stone 0.982 · tumour 0.996</td></tr>
+  </table>
+  <div class="callout warn"><strong>Reading these numbers honestly</strong>The best epoch was chosen on the reported test split (the datasets are too small for a separate validation set), so the figures are slightly optimistic. The kidney dataset contains consecutive slices of the same patients without published patient IDs, so near-identical slices can fall into both splits — its 99.5 % mostly shows that the model learned that dataset. Performance on scans from other hospitals, scanners and populations will be lower. None of these models is a regulator-cleared medical device.</div>
+  <figure><img src="../assets/screenshots/doc_19_specialist_panel.png"><figcaption>Figure 10.1 — The specialist panel shows every class probability and model metrics to the user</figcaption></figure>
+</section>
+
+<!-- ======================================================= 11 DATA -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Chapter 11</div><h1>Where the data lives</h1><div class="lede">Six collections and one file bucket.</div></div>
+  <table>
+    <tr><th>Collection</th><th>Key fields</th></tr>
+    <tr><td><b>users</b></td><td>fullName, email (unique), passwordHash (bcrypt, never returned), role, isVerified, phone, organization, specialization, licenseNumber, patientRecord, lastLoginAt</td></tr>
+    <tr><td><b>otps</b></td><td>email, purpose (signup/reset), codeHash (HMAC), attempts, expiresAt (TTL index)</td></tr>
+    <tr><td><b>patients</b></td><td>patientCode (LDX-000001), fullName, dateOfBirth, gender, email, phone, address, bloodGroup, medicalHistory, allergies, linkedUser, createdBy</td></tr>
+    <tr><td><b>medicalimages</b></td><td>patient, modality, bodyPart, clinicalNotes, studyDate, fileId, originalFileName, mimeType, sizeBytes, width, height, uploadedBy, patientDetailsVerified, verifiedAt, quality, latestAnalysis</td></tr>
+    <tr><td><b>analyses</b></td><td>image, patient, modality, requestedBy, reportNumber, engine, engineMode, quality, qualityOverridden, isMedicalImage, bodyRegion, isNormal, findings[] (name, confidence, severity, location, description, region, source), primaryFinding, overallSeverityScore, modelInsights, impression, differentialDiagnosis, recommendations, imageQualityNotes, explanations (5), keyTerms, heatmapFileId, progression, similarCases, embedding (hidden)</td></tr>
+    <tr><td><b>counters</b></td><td>_id ("patient" | "report"), sequence — atomic increments for readable IDs</td></tr>
+    <tr><td><b>medicalFiles</b> (GridFS)</td><td>Original scans and heat-map PNGs, chunked</td></tr>
+  </table>
+  <h2>Privacy serialisation</h2>
+  <p>Every patient object leaving the API passes through <code>serialisePatient(patient, user)</code>. All users receive ID, gender, computed age, blood group and registration date. Clinicians and the patient themselves additionally receive name, date of birth, e-mail, phone, address, medical history and allergies. Students and researchers instead receive <code>fullName = "Anonymised Patient LDX-…"</code> and <code>isAnonymised = true</code>; they can search only by case ID.</p>
+  <div class="fig-row">
+    <figure><img src="../assets/screenshots/stu_02_case_records.png"><figcaption>Figure 11.1 — What a student sees</figcaption></figure>
+    <figure><img src="../assets/screenshots/doc_02_patients.png"><figcaption>Figure 11.2 — What a doctor sees</figcaption></figure>
+  </div>
+</section>
+
+<!-- ======================================================= 12 ARCH -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Chapter 12</div><h1>Architecture, resilience &amp; deployment</h1><div class="lede">Seven free services working as one product.</div></div>
+  <div class="flow">
+    <div class="box">Browser<br>React SPA</div><div class="arrow">→</div>
+    <div class="box">Vercel CDN</div><div class="arrow">→</div>
+    <div class="box dark">Render<br>Node.js API + ONNX</div><div class="arrow">→</div>
+    <div class="box teal">MongoDB Atlas<br>+ GridFS</div>
+  </div>
+  <div class="flow">
+    <div class="box teal">Mistral<br>vision + chat</div><div class="arrow">↔</div>
+    <div class="box dark">LumenDx API</div><div class="arrow">↔</div>
+    <div class="box teal">Brevo e-mail</div><div class="arrow">←</div>
+    <div class="box">UptimeRobot<br>/api/health every 5 min</div>
+  </div>
+  <h2>12.1 Layers</h2>
+  <div class="layers">
+    <div class="l1"><b>Frontend</b> — React 18 + Vite; React Router; contexts for auth and chat; fetch client with automatic retries (network errors, 502/503 while a free server wakes up); lucide icons; hand-written light design system (Plus Jakarta Sans, teal/blue tokens).</div>
+    <div class="l2"><b>Routes → middleware → controllers</b> — Express 4; Helmet, CORS, compression, morgan logs; JWT authentication; role guard; Multer upload; rate limits; central error handler turning every error into <code>{ message, details }</code>.</div>
+    <div class="l3"><b>Services</b> — OTP, e-mail, storage, image quality, specialist models, Mistral client, analysis pipeline, heat map, image features, progression, similarity, report, chatbot, access control.</div>
+    <div class="l4"><b>Data</b> — Mongoose models, GridFS bucket, TTL and compound indexes, atomic counters.</div>
+    <div class="l5"><b>ML workspace</b> — Python scripts to download datasets, export the pre-trained model and train the specialists (not needed at runtime).</div>
+  </div>
+  <h2>12.2 Never stop</h2>
+  <table>
+    <tr><th>Failure</th><th>What LumenDx does</th></tr>
+    <tr><td>Mistral rate limit / outage</td><td>Queue, key cool-down and rotation, model fall-back, back-off; then CNN-only or offline result with Re-analyse; chatbot answers offline.</td></tr>
+    <tr><td>Specialist model error</td><td>Logged; analysis continues with Mistral.</td></tr>
+    <tr><td>Database connection lost</td><td>Startup connection retries forever with back-off; driver auto-reconnects.</td></tr>
+    <tr><td>E-mail provider error</td><td>3 retries; clear message; user can resend.</td></tr>
+    <tr><td>Server asleep (free tier)</td><td>UptimeRobot keeps it awake; frontend retries while it wakes.</td></tr>
+    <tr><td>Unexpected exception</td><td>Caught by the error middleware; process-level handlers log instead of crashing.</td></tr>
+    <tr><td>Memory pressure</td><td>At most two ONNX models resident; lazy loading; memory arena disabled (~160 MB measured).</td></tr>
+  </table>
+  <h2>12.3 Deployment in one paragraph</h2>
+  <p>The code lives in one GitHub repository with <code>frontend/</code>, <code>backend/</code>, <code>ml/</code> and <code>docs/</code>. MongoDB Atlas (M0) provides the database; Brevo sends e-mail; Mistral's free Experiment plan supplies the LLM; Render builds <code>backend/</code> with <code>npm install --omit=dev</code> and runs <code>npm start</code> (a <code>render.yaml</code> blueprint is included); Vercel builds <code>frontend/</code> with <code>VITE_API_URL</code> pointing to Render; UptimeRobot pings <code>/api/health</code>. The beginner's step-by-step guide is <b>DEPLOYMENT.md</b>; demo data is created with <code>npm run seed:demo</code>.</p>
+</section>
+
+<!-- ======================================================= 13 QA -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Chapter 13</div><h1>Proving it works — quality assurance</h1><div class="lede">Twenty automated tests that exercise the real system.</div></div>
+  <p><code>npm test</code> starts the real API against an in-memory MongoDB, captures e-mails instead of sending them, and walks through the product:</p>
+  <table>
+    <tr><th>#</th><th>Test</th></tr>
+    <tr><td>1</td><td>Health endpoint and bundled model catalogue</td></tr>
+    <tr><td>2</td><td>Sign-up requires OTP; wrong OTP rejected; unverified login returns EMAIL_NOT_VERIFIED</td></tr>
+    <tr><td>3</td><td>Weak password and duplicate e-mail rejected</td></tr>
+    <tr><td>4</td><td>Login without OTP; wrong password rejected</td></tr>
+    <tr><td>5</td><td>Forgot-password OTP; no account enumeration; old password stops working</td></tr>
+    <tr><td>6</td><td>Patients get sequential LDX IDs; name search</td></tr>
+    <tr><td>7</td><td>Upload refused without verification tick or valid type</td></tr>
+    <tr><td>8</td><td>Blurry image blocked (422), then "analyse anyway" with override flag</td></tr>
+    <tr><td>9</td><td>Chest X-ray analysed by the CNN with Grad-CAM region; heat map PNG; PDF report; cached re-request</td></tr>
+    <tr><td>10</td><td>Brain MRI classified as glioma by the trained model</td></tr>
+    <tr><td>11</td><td>Follow-up study produces progression and timeline</td></tr>
+    <tr><td>12</td><td>Similar cases found with no identity leakage</td></tr>
+    <tr><td>13</td><td>Patient account auto-linked by e-mail; sees only own data; cannot upload; receives only patient explanation</td></tr>
+    <tr><td>14</td><td>Student sees de-identified data, cannot search by name or upload</td></tr>
+    <tr><td>15</td><td>Chatbot answers offline</td></tr>
+    <tr><td>16</td><td>Dashboard, profile update, delete restricted to uploader</td></tr>
+    <tr><td>17–20</td><td>Fusion with simulated Mistral: CNN evidence in prompt and consensus; disagreement flag; anatomy mismatch discards CNN; fall-back to CNN-only and to offline</td></tr>
+  </table>
+  <p>Two real defects were discovered by these tests and fixed: chest-model keywords that accepted a knee "AP view", and MRI images being judged blurry because of their black background.</p>
+</section>
+
+<!-- ======================================================= EPILOGUE -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Epilogue</div><h1>Limits, responsibilities and the road ahead</h1></div>
+  <div class="callout warn"><strong>LumenDx is decision support, not a diagnosis.</strong>It has not been clinically validated or approved by any regulator. Public research datasets differ from real hospital data; language models can be confidently wrong; specialist models only know their own anatomy and conditions; confidence values are model outputs, not clinical probabilities. Before real clinical use: regulatory approval, prospective validation, consent and data-processing agreements, audit logging, retention policies and compliance with laws such as India's DPDP Act 2023, HIPAA or GDPR are required. On Mistral's free plan, requests may be used to improve their models — identifying information must never be typed into clinical notes.</div>
+  <h2>Road ahead</h2>
+  <ul>
+    <li>DICOM import with automatic slice extraction and windowing.</li>
+    <li>More specialist models (fracture X-ray, liver ultrasound, head CT haemorrhage) and patient-level validation splits.</li>
+    <li>Radiologist sign-off workflow with digital signatures on the PDF.</li>
+    <li>Audit trail of every view and download; organisation (multi-hospital) tenancy.</li>
+    <li>Self-hosted vision model option for data that must never leave the hospital.</li>
+  </ul>
+</section>
+
+<!-- ======================================================= APPENDIX -->
+<section class="chapter">
+  <div class="chapter-head"><div class="kicker">Appendix A</div><h1>API reference</h1></div>
+  <table>
+    <tr><th>Method</th><th>Path</th><th>Who</th><th>Purpose</th></tr>
+    <tr><td>GET</td><td>/api/health · /api/models</td><td>public</td><td>Health check · model catalogue</td></tr>
+    <tr><td>POST</td><td>/api/auth/register · verify-email · resend-otp · login · forgot-password · reset-password</td><td>public</td><td>Account lifecycle</td></tr>
+    <tr><td>GET / PUT</td><td>/api/auth/me · PUT /api/auth/me/password</td><td>signed in</td><td>Profile and password</td></tr>
+    <tr><td>GET / POST</td><td>/api/patients</td><td>all / clinicians</td><td>List (scoped) / create</td></tr>
+    <tr><td>GET / PUT</td><td>/api/patients/:id · /:id/timeline</td><td>scoped / clinicians</td><td>Detail, edit, trend data</td></tr>
+    <tr><td>POST</td><td>/api/images</td><td>clinicians</td><td>Multipart upload</td></tr>
+    <tr><td>GET</td><td>/api/images · /:id · /:id/file</td><td>scoped</td><td>List, detail, stream / download</td></tr>
+    <tr><td>DELETE</td><td>/api/images/:id</td><td>uploader</td><td>Delete with analyses and heat maps</td></tr>
+    <tr><td>POST</td><td>/api/analyses/image/:imageId</td><td>scoped</td><td>Analyse (force, reanalyse)</td></tr>
+    <tr><td>GET</td><td>/api/analyses/:id · /heatmap · /report</td><td>scoped</td><td>Result, PNG, PDF</td></tr>
+    <tr><td>GET</td><td>/api/dashboard</td><td>signed in</td><td>Statistics</td></tr>
+    <tr><td>POST</td><td>/api/chat</td><td>signed in</td><td>Lumi</td></tr>
+  </table>
+  <h2>Appendix B — Configuration</h2>
+  <table>
+    <tr><th>Variable</th><th>Meaning</th></tr>
+    <tr><td>MONGODB_URI · JWT_SECRET</td><td>Required: database and token signing secret</td></tr>
+    <tr><td>CLIENT_URL</td><td>Allowed frontend origins (comma-separated)</td></tr>
+    <tr><td>JWT_EXPIRES_IN</td><td>Session length (default 7d)</td></tr>
+    <tr><td>BREVO_API_KEY · BREVO_SENDER_EMAIL · BREVO_SENDER_NAME</td><td>E-mail delivery</td></tr>
+    <tr><td>MISTRAL_API_KEYS · MISTRAL_VISION_MODELS · MISTRAL_CHAT_MODELS · MISTRAL_MIN_INTERVAL_MS</td><td>AI keys, model order, request spacing</td></tr>
+    <tr><td>MAX_LOADED_MODELS</td><td>ONNX models kept in memory (default 2)</td></tr>
+    <tr><td>VITE_API_URL (frontend)</td><td>Backend URL including /api</td></tr>
+  </table>
+  <h2>Appendix C — Glossary</h2>
+  <table>
+    <tr><td><b>AUC</b></td><td>Area under the ROC curve; 1.0 = perfect separation, 0.5 = chance.</td></tr>
+    <tr><td><b>CAM / Grad-CAM</b></td><td>Maps showing which image regions drove a network's prediction.</td></tr>
+    <tr><td><b>CNN</b></td><td>Convolutional neural network, the standard deep-learning model for images.</td></tr>
+    <tr><td><b>Confidence</b></td><td>Model certainty for a finding (0–100 %); not a clinical probability.</td></tr>
+    <tr><td><b>GridFS</b></td><td>MongoDB's method for storing large files in chunks.</td></tr>
+    <tr><td><b>JWT</b></td><td>Signed token proving who the user is.</td></tr>
+    <tr><td><b>LLM</b></td><td>Large language model; Mistral's vision models also read images.</td></tr>
+    <tr><td><b>ONNX</b></td><td>Open format that lets models trained in PyTorch run in Node.js.</td></tr>
+    <tr><td><b>OTP</b></td><td>One-time password e-mailed for verification.</td></tr>
+    <tr><td><b>Severity score</b></td><td>0 (normal) to 100 (critical) summary of disease burden.</td></tr>
+  </table>
+</section>
+
+</body>
+</html>

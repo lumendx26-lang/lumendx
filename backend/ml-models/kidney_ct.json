@@ -1,0 +1,122 @@
+{
+  "id": "kidney_ct",
+  "name": "LumenDx Kidney CT Classifier",
+  "modality": "ct",
+  "version": "1.0.0",
+  "architecture": "ResNet-18 (ImageNet pre-trained, fine-tuned) + GAP + linear; CAM = Grad-CAM",
+  "file": "kidney_ct.onnx",
+  "keywords": [
+    "kidney",
+    "renal",
+    "abdomen",
+    "abdominal",
+    "kub",
+    "urinary",
+    "nephro"
+  ],
+  "input": {
+    "size": 192,
+    "channels": 3,
+    "colorSpace": "grayscale-replicated",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "output": {
+    "type": "softmax",
+    "camSize": 6
+  },
+  "classes": [
+    {
+      "key": "cyst",
+      "label": "Renal cyst",
+      "normal": false,
+      "severity": "mild",
+      "description": "Well-defined fluid-attenuation renal lesion, usually a simple cyst."
+    },
+    {
+      "key": "normal",
+      "label": "Normal kidney",
+      "normal": true,
+      "severity": "none",
+      "description": "No renal cyst, stone or mass identified."
+    },
+    {
+      "key": "stone",
+      "label": "Renal calculus (stone)",
+      "normal": false,
+      "severity": "moderate",
+      "description": "Hyperdense focus within the renal collecting system consistent with a calculus."
+    },
+    {
+      "key": "tumor",
+      "label": "Renal mass / tumour",
+      "normal": false,
+      "severity": "severe",
+      "description": "Solid renal mass; requires characterisation to exclude renal cell carcinoma."
+    }
+  ],
+  "dataset": "CT KIDNEY DATASET: Normal-Cyst-Tumor-Stone (Islam et al., 2022) via Hugging Face",
+  "trainingImages": 2933,
+  "testImages": 735,
+  "metrics": {
+    "accuracy": 0.9946,
+    "macroAuc": 0.9996,
+    "perClass": {
+      "cyst": {
+        "precision": 0.9906,
+        "recall": 0.9953,
+        "f1-score": 0.9929
+      },
+      "normal": {
+        "precision": 0.9967,
+        "recall": 1.0,
+        "f1-score": 0.9984
+      },
+      "stone": {
+        "precision": 0.9878,
+        "recall": 0.9759,
+        "f1-score": 0.9818
+      },
+      "tumor": {
+        "precision": 1.0,
+        "recall": 0.9927,
+        "f1-score": 0.9963
+      }
+    },
+    "confusionMatrix": [
+      [
+        211,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        303,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        81,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        136
+      ]
+    ]
+  },
+  "trainedAt": "2026-12-01"
+}
